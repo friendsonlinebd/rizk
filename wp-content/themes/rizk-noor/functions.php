@@ -8,6 +8,19 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'rizk-noor', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 } );
 
+// bKash/Nagad transaction ID at checkout (block checkout uses the additional-fields API).
+add_action( 'woocommerce_init', function () {
+	if ( function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
+		woocommerce_register_additional_checkout_field( array(
+			'id'       => 'rizk/trx-id',
+			'label'    => 'bKash / Nagad TrxID (পেমেন্টের পরে দিন)',
+			'location' => 'order',
+			'type'     => 'text',
+			'required' => false,
+		) );
+	}
+} );
+
 // Preload the body font so Bengali text paints without a layout jump.
 add_action( 'wp_head', function () {
 	$url = get_theme_file_uri( 'assets/fonts/hind-siliguri-400.woff2' );

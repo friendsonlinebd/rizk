@@ -3,7 +3,7 @@ Theme Name: Rizk Noor
 Theme URI: https://rizkdigital.example
 Author: Rizk Digital
 Description: Mobile-first Bangla block theme for Rizk Digital (design tokens v1.0 from the design plan).
-Version: 1.0.3
+Version: 1.0.4
 Requires at least: 6.5
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -54,6 +54,30 @@ body:has(.rizk-sticky-bar) { padding-bottom: 76px; }
 .rizk-chip { display: inline-block; background: var(--wp--preset--color--mint); color: var(--wp--preset--color--primary); border: 1px solid var(--wp--preset--color--primary); margin: 4px 2px; font-weight: 600; }
 .rizk-band-gold { background: var(--wp--preset--color--gold-tint); border-radius: 28px; padding: 40px; }
 .rizk-band-blush { background: var(--wp--preset--color--blush); border-radius: 28px; padding: 40px; }
+/* WooCommerce: buttons, product page, cart and checkout match the design */
+.woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce #respond input#submit,
+.single_add_to_cart_button, .wc-block-components-button, .wc-block-cart__submit-button, .wc-block-checkout__place-order-button,
+.wc-block-components-checkout-place-order-button {
+  background: var(--wp--preset--color--accent) !important; color: var(--wp--preset--color--contrast) !important;
+  border: 1px solid var(--wp--preset--color--accent-text) !important; border-radius: 14px !important;
+  min-height: 52px; font-weight: 700; padding: 0 24px !important; text-decoration: none;
+}
+.woocommerce a.button:hover, .woocommerce button.button:hover, .single_add_to_cart_button:hover, .wc-block-components-button:hover { filter: brightness(.97); }
+.woocommerce div.product .woocommerce-tabs ul.tabs li a { color: var(--wp--preset--color--primary); }
+.woocommerce ul.products li.product { background: #FFFFFF; border: 1px solid var(--wp--preset--color--sand); border-radius: 18px; padding: 16px; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: 18px; }
+.woocommerce span.onsale { background: var(--wp--preset--color--accent-light); color: var(--wp--preset--color--contrast); border-radius: 999px; }
+.woocommerce .price, .woocommerce-Price-amount { color: var(--wp--preset--color--primary); font-weight: 700; }
+.woocommerce-message, .woocommerce-info, .woocommerce-error { border-top-color: var(--wp--preset--color--primary); background: var(--wp--preset--color--surface); }
+/* Contact and free-sample forms (Contact Form 7) */
+.rz-form label { display: block; font-weight: 600; margin: 0 0 16px; }
+.rz-form input[type="text"], .rz-form input[type="email"], .rz-form input[type="tel"], .rz-form select, .rz-form textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 14px; font: inherit; font-weight: 400; border-radius: var(--wp--custom--radius--input); border: 1px solid var(--wp--preset--color--input-border); background: var(--wp--preset--color--surface); }
+.rz-form textarea { min-height: 140px; }
+.rz-form input[type="submit"] { background: var(--wp--preset--color--accent); border: 1px solid var(--wp--preset--color--accent-text); border-radius: 14px; min-height: 52px; padding: 0 28px; font: inherit; font-weight: 700; cursor: pointer; }
+.rz-form .wpcf7-not-valid-tip { color: var(--wp--preset--color--error); font-size: 14px; font-weight: 400; }
+.rz-form .wpcf7-response-output { border-radius: 12px; margin: 16px 0 0; padding: 12px 16px; }
+.rz-form .wpcf7-list-item { display: inline-flex; align-items: center; gap: 6px; margin: 0 16px 6px 0; font-weight: 400; }
+
 /* Home page composition (templates/front-page.html) */
 .rz-home { background: var(--wp--preset--color--base); color: var(--wp--preset--color--contrast); font-size: 17px; line-height: 1.7; }
 .rz-home a { text-decoration: none; }
