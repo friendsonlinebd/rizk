@@ -1,0 +1,33 @@
+# WordPress core, installed plugins and uploads are not part of this repo
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/license.txt
+/readme.html
+/.htaccess
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/rizk-noor/
+/wp-content/plugins/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/debug.log
+
+# Secrets and local settings
+/wp-config.php
+/.local-credentials.txt
+.env
+.env.*
+*.pem
+*.key
+
+# Generated and local tooling
+/content/build/
+/node_modules/
+/.claude/
+*.log
+Thumbs.db
+.DS_Store

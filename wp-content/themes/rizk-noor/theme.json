@@ -1,0 +1,118 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "customTemplates": [
+    { "name": "page-landing", "title": "Landing page (ad)", "postTypes": ["page"] },
+    { "name": "page-how-to-order", "title": "How to order", "postTypes": ["page"] }
+  ],
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "680px", "wideSize": "1100px" },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "base", "name": "Base (cream)", "color": "#FBF7EE" },
+        { "slug": "surface", "name": "Surface", "color": "#FFFFFF" },
+        { "slug": "contrast", "name": "Ink", "color": "#2B2B2B" },
+        { "slug": "muted", "name": "Muted", "color": "#5E5E5E" },
+        { "slug": "border", "name": "Border (decorative)", "color": "#E6DCC6" },
+        { "slug": "input-border", "name": "Input border", "color": "#7D7158" },
+        { "slug": "primary", "name": "Emerald", "color": "#1F5C4A" },
+        { "slug": "primary-dark", "name": "Emerald dark", "color": "#174536" },
+        { "slug": "accent", "name": "Gold (fill only, never text)", "color": "#C9A227" },
+        { "slug": "accent-text", "name": "Gold dark (text on cream)", "color": "#86650B" },
+        { "slug": "accent-light", "name": "Gold light (text on emerald/navy)", "color": "#E3C565" },
+        { "slug": "success", "name": "Success", "color": "#1E7B45" },
+        { "slug": "warning", "name": "Warning (fill, ink text)", "color": "#E8A317" },
+        { "slug": "error", "name": "Error", "color": "#B42318" },
+        { "slug": "dawat", "name": "Dawat maroon", "color": "#7A1E2C" },
+        { "slug": "kids", "name": "Kids coral (fill only)", "color": "#E07A5F" },
+        { "slug": "kids-text", "name": "Kids coral dark (text)", "color": "#A84A32" },
+        { "slug": "sky", "name": "Kids sky", "color": "#2A6E9E" },
+        { "slug": "noor", "name": "Noor navy", "color": "#1E2A4A" },
+        { "slug": "gold-tint", "name": "Gold tint (bands)", "color": "#F3E9C8" },
+        { "slug": "mint", "name": "Mint (chips)", "color": "#EAF1EC" },
+        { "slug": "blush", "name": "Blush (bands)", "color": "#FCE9E2" },
+        { "slug": "sand", "name": "Sand border", "color": "#E8DFC8" },
+        { "slug": "ink-soft", "name": "Ink soft (body copy)", "color": "#4A4A4A" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "body-bn", "name": "Hind Siliguri",
+          "fontFamily": "\"Hind Siliguri\", \"Noto Sans Bengali\", \"Nirmala UI\", \"Vrinda\", \"Kohinoor Bangla\", sans-serif",
+          "fontFace": [
+            { "fontFamily": "Hind Siliguri", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/hind-siliguri-400.woff2"] },
+            { "fontFamily": "Hind Siliguri", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/hind-siliguri-600.woff2"] }
+          ]
+        },
+        {
+          "slug": "heading-bn", "name": "Tiro Bangla",
+          "fontFamily": "\"Tiro Bangla\", \"Hind Siliguri\", \"Noto Serif Bengali\", serif",
+          "fontFace": [
+            { "fontFamily": "Tiro Bangla", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/tiro-bangla-400.woff2"] }
+          ]
+        },
+        {
+          "slug": "kids-display", "name": "Baloo Da 2",
+          "fontFamily": "\"Baloo Da 2\", \"Hind Siliguri\", sans-serif",
+          "fontFace": [
+            { "fontFamily": "Baloo Da 2", "fontWeight": "600 800", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/baloo-da-2-variable.woff2"] }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "15px" },
+        { "slug": "base", "name": "Base", "size": "1.0625rem", "fluid": { "min": "1.0625rem", "max": "1.125rem" } },
+        { "slug": "medium", "name": "Medium", "size": "1.25rem" },
+        { "slug": "large", "name": "Large", "size": "1.5rem" },
+        { "slug": "x-large", "name": "XL", "size": "1.875rem" },
+        { "slug": "xx-large", "name": "XXL", "size": "2.25rem", "fluid": { "min": "2.25rem", "max": "2.5rem" } }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        { "slug": "20", "name": "1", "size": "4px" },
+        { "slug": "30", "name": "2", "size": "8px" },
+        { "slug": "40", "name": "3", "size": "16px" },
+        { "slug": "50", "name": "4", "size": "24px" },
+        { "slug": "60", "name": "5", "size": "32px" },
+        { "slug": "70", "name": "6", "size": "48px" },
+        { "slug": "80", "name": "7", "size": "64px" }
+      ]
+    },
+    "shadow": {
+      "presets": [
+        { "slug": "card", "name": "Card", "shadow": "0 1px 3px rgba(43,43,43,.08)" }
+      ]
+    },
+    "custom": { "radius": { "input": "8px", "card": "12px", "chip": "999px" } }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--base)", "text": "var(--wp--preset--color--contrast)" },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body-bn)",
+      "fontSize": "var(--wp--preset--font-size--base)",
+      "lineHeight": "1.7"
+    },
+    "elements": {
+      "heading": {
+        "color": { "text": "var(--wp--preset--color--primary)" },
+        "typography": { "fontFamily": "var(--wp--preset--font-family--heading-bn)", "fontWeight": "400", "lineHeight": "1.3" }
+      },
+      "link": {
+        "color": { "text": "var(--wp--preset--color--primary)" },
+        ":hover": { "color": { "text": "var(--wp--preset--color--primary-dark)" } }
+      },
+      "button": {
+        "color": { "background": "var(--wp--preset--color--accent)", "text": "var(--wp--preset--color--contrast)" },
+        "border": { "width": "1px", "style": "solid", "color": "var(--wp--preset--color--accent-text)", "radius": "14px" },
+        "typography": { "fontWeight": "600" },
+        "spacing": { "padding": { "top": "14px", "bottom": "14px", "left": "24px", "right": "24px" } }
+      }
+    }
+  }
+}

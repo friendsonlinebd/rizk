@@ -1,0 +1,8 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Noor Kids / Ramadan (navy)",
+  "styles": {
+    "elements": { "heading": { "color": { "text": "#1E2A4A" } } }
+  }
+}
