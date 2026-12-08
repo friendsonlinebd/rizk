@@ -87,6 +87,19 @@ foreach ($products as $p) {
 	$product->set_short_description($p['shortDescription']);
 	$product->set_description($p['description']);
 	$id = $product->save();
+	// Category from the theme catalog (also drives the shop page filter).
+	$catalog = function_exists('rizk_shop_catalog') ? rizk_shop_catalog() : [];
+	$cats = function_exists('rizk_shop_categories') ? rizk_shop_categories() : [];
+	if (isset($catalog[$p['slug']])) {
+		$cat_slug = $catalog[$p['slug']][0];
+		$term = term_exists($cat_slug, 'product_cat');
+		if (!$term) {
+			$term = wp_insert_term($cats[$cat_slug]['name'], 'product_cat', ['slug' => $cat_slug, 'description' => $cats[$cat_slug]['desc']]);
+		}
+		if (!is_wp_error($term)) {
+			wp_set_object_terms($id, [(int) (is_array($term) ? $term['term_id'] : $term)], 'product_cat');
+		}
+	}
 	update_post_meta($id, '_rizk_seo_title', $p['name'] . ' | রিযক ডিজিটাল');
 	update_post_meta($id, '_rizk_meta_description', $p['metaDescription']);
 	WP_CLI::log("product: {$p['slug']} -> $id");

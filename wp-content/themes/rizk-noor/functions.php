@@ -3,6 +3,17 @@
  * Rizk Noor theme functions.
  */
 
+require_once get_theme_file_path( 'inc/shop.php' );
+
+// Root-relative links ("/shop/") must keep working when WordPress lives in a subfolder (e.g. localhost/rizk).
+add_filter( 'render_block', function ( $html ) {
+	$base = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) );
+	if ( '' === $base || false === strpos( $html, 'href="/' ) ) {
+		return $html;
+	}
+	return preg_replace( '#href="/(?!/)(?!' . preg_quote( ltrim( $base, '/' ), '#' ) . '/)#', 'href="' . $base . '/', $html );
+}, 20 );
+
 // Load the theme stylesheet (component rules: header, footer, chips, FAQ cards, bands).
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'rizk-noor', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
