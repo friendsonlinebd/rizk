@@ -39,3 +39,6 @@ if (class_exists('WP_CLI')) {
 } else {
 	echo "done\n";
 }
+
+// Coupons off (manual-payment store).
+update_option( 'woocommerce_enable_coupons', 'no' );

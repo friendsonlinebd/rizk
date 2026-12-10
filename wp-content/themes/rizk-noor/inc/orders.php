@@ -100,3 +100,32 @@ add_filter( 'woocommerce_get_country_locale', function ( $locales ) {
 add_filter( 'pre_option_woocommerce_checkout_phone_field', function () { return 'required'; } );
 add_filter( 'pre_option_woocommerce_checkout_company_field', function () { return 'hidden'; } );
 add_filter( 'pre_option_woocommerce_checkout_address_2_field', function () { return 'hidden'; } );
+
+/**
+ * Server-side checkout validation (block checkout / Store API), runs before the gateway plugin's own checks:
+ *  - billing phone must be a Bangladesh mobile number (01XXXXXXXXX, +880/880 prefix allowed)
+ *  - Nagad transaction ID must be exactly 8 letters/digits
+ */
+add_action( 'woocommerce_store_api_checkout_update_order_from_request', function ( $order, $request ) {
+	$fail = function ( $msg ) {
+		throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'rizk_validation_error', esc_html( $msg ), 400 );
+	};
+
+	$phone = preg_replace( '/[\s\-]/', '', (string) $order->get_billing_phone() );
+	$phone = preg_replace( '/^(\+?880)/', '0', $phone );
+	if ( ! preg_match( '/^01[3-9][0-9]{8}$/', $phone ) ) {
+		$fail( 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন 01XXXXXXXXX)।' );
+	}
+
+	if ( 'ccd_nagad' === $order->get_payment_method() || false !== strpos( (string) $order->get_payment_method(), 'nagad' ) ) {
+		$trx = '';
+		foreach ( (array) ( $request['payment_data'] ?? array() ) as $item ) {
+			if ( isset( $item['key'] ) && 'ccd_nagad_transaction_id' === $item['key'] ) {
+				$trx = trim( (string) $item['value'] );
+			}
+		}
+		if ( ! preg_match( '/^[A-Za-z0-9]{8}$/', $trx ) ) {
+			$fail( 'Nagad TrxID অবশ্যই ৮ অক্ষরের (ইংরেজি অক্ষর ও সংখ্যা) হতে হবে।' );
+		}
+	}
+}, 5, 2 );
