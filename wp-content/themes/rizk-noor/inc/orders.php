@@ -1,0 +1,48 @@
+<?php
+/**
+ * Manual payment verification flow.
+ *
+ * Customer pays by bKash/Nagad (CodeCareBD gateway, TrxID required), the order
+ * stays On-hold, and downloads open only after an admin marks it Completed.
+ */
+
+/** Only Completed orders may download (belt and braces on top of the WooCommerce setting). */
+add_filter( 'woocommerce_order_is_download_permitted', function ( $permitted, $order ) {
+	return $order instanceof WC_Order && $order->has_status( 'completed' );
+}, 20, 2 );
+
+/** If a Completed order is moved back (wrong TrxID, refund, cancel) the download links stop working. */
+add_action( 'woocommerce_order_status_changed', function ( $order_id, $from, $to ) {
+	if ( 'completed' !== $from || 'completed' === $to ) {
+		return;
+	}
+	$store = WC_Data_Store::load( 'customer-download' );
+	$store->delete_by_order_id( $order_id );
+}, 10, 3 );
+
+/** Bangla notice on the order-received page while the payment is being checked. */
+add_action( 'woocommerce_thankyou', function ( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( ! $order || ! $order->has_status( 'on-hold' ) ) {
+		return;
+	}
+	echo '<div class="rz-verify-note"><strong>আপনার পেমেন্ট যাচাই হচ্ছে।</strong> আমরা TrxID মিলিয়ে দেখার পর অর্ডার নিশ্চিত করব। নিশ্চিত হলেই আপনার ইমেইলে ডাউনলোড লিংক যাবে, আর এই অর্ডার পেজ ও <a href="' . esc_url( home_url( '/order-status/' ) ) . '">অর্ডার স্ট্যাটাস</a> পেজেও লিংক দেখা যাবে। সাধারণত কয়েক ঘণ্টার মধ্যেই হয়ে যায়।</div>';
+}, 5 );
+
+/** Bangla line in the "order on-hold" customer email. */
+add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_admin, $plain_text, $email ) {
+	if ( $sent_to_admin || ! $email || 'customer_on_hold_order' !== $email->id ) {
+		return;
+	}
+	$msg = 'আপনার পেমেন্ট যাচাই চলছে। TrxID মিলে গেলে আমরা আরেকটি ইমেইলে ডাউনলোড লিংক পাঠাব।';
+	echo $plain_text ? esc_html( $msg ) . "\n\n" : '<p>' . esc_html( $msg ) . '</p>';
+}, 5, 4 );
+
+/** Bangla line in the "order completed" customer email. */
+add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_admin, $plain_text, $email ) {
+	if ( $sent_to_admin || ! $email || 'customer_completed_order' !== $email->id ) {
+		return;
+	}
+	$msg = 'আপনার পেমেন্ট নিশ্চিত হয়েছে। নিচের টেবিলের লিংক থেকে ফাইল ডাউনলোড করুন। লিংকে ডাউনলোডের সংখ্যা ও মেয়াদের সীমা থাকতে পারে।';
+	echo $plain_text ? esc_html( $msg ) . "\n\n" : '<p>' . esc_html( $msg ) . '</p>';
+}, 5, 4 );

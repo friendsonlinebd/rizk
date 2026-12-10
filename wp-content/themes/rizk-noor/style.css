@@ -221,3 +221,5 @@ body:has(.rizk-sticky-bar) { padding-bottom: 76px; }
 .rz-shop-hero h1 { font-size: 40px; max-width: 640px; margin-top: 10px; }
 .rz-shop-hero { padding-top: 48px; }
 .rizk-footer > * { max-width: 1240px !important; margin-left: auto !important; margin-right: auto !important; }
+
+.rz-verify-note { margin: 0 0 24px; padding: 16px 20px; border-radius: var(--wp--custom--radius--input); border: 1px solid var(--wp--preset--color--input-border); background: var(--wp--preset--color--surface); line-height: 1.7; }

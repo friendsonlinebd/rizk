@@ -4,6 +4,7 @@
  */
 
 require_once get_theme_file_path( 'inc/shop.php' );
+require_once get_theme_file_path( 'inc/orders.php' );
 
 // Root-relative links ("/shop/") must keep working when WordPress lives in a subfolder (e.g. localhost/rizk).
 add_filter( 'render_block', function ( $html ) {
@@ -21,7 +22,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 // Order details form at checkout (block checkout additional-fields API).
 // Saved on the order so the team can build the card from it. All optional, so
-// the ramadan bundle and bundles without details can still be bought.
+// digital items without details can still be bought. TrxID is collected by the CodeCareBD gateway.
 add_action( 'woocommerce_init', function () {
 	if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
 		return;
@@ -51,7 +52,6 @@ add_action( 'woocommerce_init', function () {
 		array( 'id' => 'rizk/event-time', 'label' => 'সময় (যেমন: দুপুর ২টা)', 'location' => 'order', 'type' => 'text', 'required' => false ),
 		array( 'id' => 'rizk/venue', 'label' => 'স্থান / ঠিকানা', 'location' => 'order', 'type' => 'text', 'required' => false ),
 		array( 'id' => 'rizk/notes', 'label' => 'বিশেষ অনুরোধ বা ড্রেস কোড', 'location' => 'order', 'type' => 'text', 'required' => false ),
-		array( 'id' => 'rizk/trx-id', 'label' => 'bKash / Nagad TrxID (পেমেন্টের পরে দিন)', 'location' => 'order', 'type' => 'text', 'required' => false ),
 	);
 	foreach ( $fields as $field ) {
 		woocommerce_register_additional_checkout_field( $field );
