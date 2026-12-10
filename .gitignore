@@ -32,3 +32,9 @@
 Thumbs.db
 .DS_Store
 .playwright-mcp/
+
+# Product source files (large, tracked separately)
+/_products/
+
+# Raw research notes (final reports in /reports are tracked)
+/research_notes/
