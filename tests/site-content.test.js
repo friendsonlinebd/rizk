@@ -5,15 +5,11 @@ const site = require('../content/site');
 const { readTheme, fs, path } = require('./helpers');
 
 const REQUIRED_PAGES = [
-  'home', 'dawat', 'hatekhori', 'noor-kids', 'shop', 'how-to-order', 'order-status',
+  'home', 'hatekhori', 'noor-kids', 'shop', 'how-to-order', 'order-status',
   'about', 'contact', 'faq', 'refund-delivery-policy', 'privacy-policy', 'terms', 'free-sample',
 ];
 const REQUIRED_PRODUCTS = {
-  'digital-biyer-card': 299, 'gaye-holud-dawat-card': 299, 'akika-dawat-card': 299,
-  'biyer-dawat-video': 699, 'walima-dawat-card': 299, 'boubhat-dawat-card': 299,
-  'akd-dawat-card': 299, 'jonmodin-dawat-card': 299, 'milad-dawat-card': 249,
-  'iftar-dawat-card': 249, 'bangla-bornomala-tracing-worksheet': 199,
-  'chotoder-dua-chart': 129, 'ramadan-family-bundle': 399,
+  'bangla-bornomala-tracing-worksheet': 199, 'chotoder-dua-chart': 129, 'ramadan-family-bundle': 399,
 };
 
 // ---- converter ----
@@ -27,9 +23,9 @@ test('converter turns headings, lists and paragraphs into balanced block markup'
 });
 
 test('converter escapes HTML in copy and builds buttons and FAQ blocks', () => {
-  const out = convert('ফাঁকা <script> & "x"\n\n[[button|অর্ডার করুন|/dawat/]]\n\n[[faq|প্রশ্ন?|উত্তর।]]');
+  const out = convert('ফাঁকা <script> & "x"\n\n[[button|অর্ডার করুন|/shop/]]\n\n[[faq|প্রশ্ন?|উত্তর।]]');
   assert.ok(!out.includes('<script>'));
-  assert.match(out, /href="\/dawat\/">অর্ডার করুন<\/a>/);
+  assert.match(out, /href="\/shop\/">অর্ডার করুন<\/a>/);
   assert.match(out, /<!-- wp:details \{"summary":"প্রশ্ন\?"\} -->/);
   assert.match(out, /<summary>প্রশ্ন\?<\/summary>/);
 });

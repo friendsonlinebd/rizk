@@ -29,7 +29,7 @@ test('templates registered in theme.json customTemplates', () => {
   assert.ok(names.includes('page-landing') && names.includes('page-how-to-order'));
 });
 
-const patterns = ['hero', 'how-it-works', 'occasion-picker', 'sticky-order-bar', 'payment-instructions', 'order-status', 'faq', 'trust-chips'];
+const patterns = ['hero', 'how-it-works', 'sticky-order-bar', 'payment-instructions', 'order-status', 'faq', 'trust-chips'];
 for (const p of patterns) {
   test(`pattern ${p} exists with header and Bangla copy`, () => {
     const f = readTheme(`patterns/${p}.php`);
