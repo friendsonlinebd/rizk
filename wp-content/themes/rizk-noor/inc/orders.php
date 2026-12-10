@@ -129,3 +129,29 @@ add_action( 'woocommerce_store_api_checkout_update_order_from_request', function
 		}
 	}
 }, 5, 2 );
+
+/** "Buy now": add the product to a fresh cart and go straight to checkout. */
+add_action( 'woocommerce_after_add_to_cart_button', function () {
+	global $product;
+	if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		return;
+	}
+	printf(
+		'<button type="submit" name="add-to-cart" value="%1$d" formaction="%2$s" class="single_add_to_cart_button button alt wp-element-button rizk-buy-now">%3$s</button>',
+		(int) $product->get_id(),
+		esc_url( add_query_arg( 'rizk_buy_now', '1', get_permalink( $product->get_id() ) ) ),
+		esc_html__( 'এখনই কিনুন', 'rizk-noor' )
+	);
+} );
+add_filter( 'woocommerce_add_to_cart_validation', function ( $ok ) {
+	if ( $ok && ! empty( $_REQUEST['rizk_buy_now'] ) && WC()->cart ) { // phpcs:ignore WordPress.Security.NonceVerification
+		WC()->cart->empty_cart();
+	}
+	return $ok;
+}, 1 );
+add_filter( 'woocommerce_add_to_cart_redirect', function ( $url ) {
+	return ! empty( $_REQUEST['rizk_buy_now'] ) ? wc_get_checkout_url() : $url; // phpcs:ignore WordPress.Security.NonceVerification
+} );
+add_filter( 'woocommerce_cart_redirect_after_error', function ( $url ) {
+	return ! empty( $_REQUEST['rizk_buy_now'] ) ? wc_get_checkout_url() : $url; // phpcs:ignore WordPress.Security.NonceVerification
+} );
