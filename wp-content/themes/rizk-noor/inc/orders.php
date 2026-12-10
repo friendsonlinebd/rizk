@@ -46,3 +46,30 @@ add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_
 	$msg = 'আপনার পেমেন্ট নিশ্চিত হয়েছে। নিচের টেবিলের লিংক থেকে ফাইল ডাউনলোড করুন। লিংকে ডাউনলোডের সংখ্যা ও মেয়াদের সীমা থাকতে পারে।';
 	echo $plain_text ? esc_html( $msg ) . "\n\n" : '<p>' . esc_html( $msg ) . '</p>';
 }, 5, 4 );
+
+/**
+ * Download protection defaults for new downloadable products (5 downloads, 30 days).
+ * Editable per product afterwards; override with the rizk_download_defaults filter.
+ */
+add_action( 'woocommerce_new_product', function ( $product_id ) {
+	$product = wc_get_product( $product_id );
+	if ( ! $product || ! $product->is_downloadable() ) {
+		return;
+	}
+	$d = apply_filters( 'rizk_download_defaults', array( 'limit' => 5, 'expiry' => 30 ) );
+	if ( -1 === (int) $product->get_download_limit() ) {
+		$product->set_download_limit( (int) $d['limit'] );
+	}
+	if ( -1 === (int) $product->get_download_expiry() ) {
+		$product->set_download_expiry( (int) $d['expiry'] );
+	}
+	$product->save();
+} );
+
+/** Admin warning when "Redirect only" is selected (links could be shared). */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_woocommerce' ) || 'redirect' !== get_option( 'woocommerce_file_download_method' ) ) {
+		return;
+	}
+	echo '<div class="notice notice-error"><p><strong>ডাউনলোড নিরাপত্তা:</strong> File download method এখন "Redirect only", এতে ফাইলের লিংক শেয়ার হয়ে যেতে পারে। WooCommerce &gt; Settings &gt; Products &gt; Downloadable products-এ "Force downloads" বেছে নিন।</p></div>';
+} );

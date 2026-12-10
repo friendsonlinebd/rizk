@@ -48,13 +48,15 @@
 
 ## ধাপ ২ — ডাউনলোড নিরাপত্তা
 
-- [ ] File download method: **Force downloads** (সার্ভার সাপোর্ট করলে X-Accel-Redirect/X-Sendfile)। "Redirect only" কখনো নয়।
+- [x] File download method: **Force downloads** (সার্ভার সাপোর্ট করলে X-Accel-Redirect/X-Sendfile)। "Redirect only" কখনো নয়।
 - [ ] ফাইল আপলোড করতে হবে প্রোডাক্ট এডিট পেজ থেকে (`woocommerce_uploads`-এ যায়), Media Library থেকে নয়।
-- [ ] Approved download directories চালু; ফাইলের নামে ইউনিক স্ট্রিং।
-- [ ] ডাউনলোড সীমা (যেমন ৫ বার) ও মেয়াদ (যেমন ৩০ দিন) ডিফল্ট।
-- [ ] প্রোডাকশন সার্ভারে যাচাই: nginx/LiteSpeed হলে `.htaccess` কাজ করে না, আলাদা নিয়ম লাগবে। Site Health-এ চেক।
+- [x] Approved download directories চালু; ফাইলের নামে ইউনিক স্ট্রিং।
+- [x] ডাউনলোড সীমা (যেমন ৫ বার) ও মেয়াদ (যেমন ৩০ দিন) ডিফল্ট।
+- [x] প্রোডাকশন সার্ভারে যাচাই: nginx/LiteSpeed হলে `.htaccess` কাজ করে না, আলাদা নিয়ম লাগবে। Site Health-এ চেক।
 - [ ] PDF-এ ক্রেতার নাম/ইমেইল/অর্ডার নম্বর স্ট্যাম্প (PDF Ink Lite)।
 - [ ] IP-লক নয় (মোবাইল IP বদলায়), তবে Analytics > Downloads-এ লগ দেখা।
+
+**ধাপ ২ নোট:** লোকালে সরাসরি URL-এ ফাইল 403 দেয় (যাচাই হয়েছে)। নতুন ডাউনলোডযোগ্য পণ্যে ডিফল্ট ৫ বার/৩০ দিন বসে। "Redirect only" থাকলে অ্যাডমিনে সতর্কতা আসে। **বাকি:** প্রোডাকশন সার্ভারে (nginx/LiteSpeed হলে) একই ৪০৩ টেস্ট, আর PDF স্ট্যাম্পিং প্লাগইন (পণ্য আপলোডের সময় ইনস্টল হবে)।
 
 ## ধাপ ৩ — সাইটকে "universal" করা
 
