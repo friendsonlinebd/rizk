@@ -5,6 +5,7 @@
 
 require_once get_theme_file_path( 'inc/shop.php' );
 require_once get_theme_file_path( 'inc/orders.php' );
+require_once get_theme_file_path( 'inc/seo.php' );
 
 // Root-relative links ("/shop/") must keep working when WordPress lives in a subfolder (e.g. localhost/rizk).
 add_filter( 'render_block', function ( $html ) {

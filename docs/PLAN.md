@@ -72,12 +72,14 @@
 
 ## ধাপ ৪ — টেকনিক্যাল ও SEO
 
-- [ ] `hind-siliguri-400.woff2` ফন্ট ফাইল যোগ করা (এখন 404)।
-- [ ] `lang="bn-BD"`।
-- [ ] sitemap.xml ও robots.txt (WordPress কোর সাইটম্যাপ চালু আছে কি না দেখা)।
-- [ ] Open Graph / WhatsApp শেয়ার প্রিভিউ।
-- [ ] Product schema-তে `priceCurrency=BDT`।
+- [x] `hind-siliguri-400.woff2` ফন্ট ফাইল যোগ করা (এখন 404)।
+- [x] `lang="bn-BD"`।
+- [x] sitemap.xml ও robots.txt (WordPress কোর সাইটম্যাপ চালু আছে কি না দেখা)।
+- [x] Open Graph / WhatsApp শেয়ার প্রিভিউ।
+- [x] Product schema-তে `priceCurrency=BDT`।
 - [ ] যোগাযোগ/প্রাইভেসি/টার্মস থেকে `01XXXXXXXXX` প্লেসহোল্ডার সরিয়ে আসল তথ্য।
+
+**ধাপ ৪ নোট:** ফন্ট (Fontsource, বাংলা সাবসেট), `lang=bn-BD`, OG/Twitter ট্যাগ + `og-default.png`, `/sitemap.xml` রিডাইরেক্ট, robots নিয়ম যোগ। Product schema-তে BDT ও InStock আগে থেকেই ঠিক ছিল। **বাকি:** যোগাযোগ/নীতি পেজের `[01XXXXXXXXX]` প্লেসহোল্ডার (আসল তথ্য মালিকের), প্রোডাকশনে ক্যাশ ও স্পিড টেস্ট।
 
 ## ধাপ ৫ — আইনি ও ব্যবসায়িক (মালিকের কাজ)
 
