@@ -223,3 +223,7 @@ body:has(.rizk-sticky-bar) { padding-bottom: 76px; }
 .rizk-footer > * { max-width: 1240px !important; margin-left: auto !important; margin-right: auto !important; }
 
 .rz-verify-note { margin: 0 0 24px; padding: 16px 20px; border-radius: var(--wp--custom--radius--input); border: 1px solid var(--wp--preset--color--input-border); background: var(--wp--preset--color--surface); line-height: 1.7; }
+.rizk-cart{margin-inline-start:.5rem}
+.rizk-cart .wc-block-mini-cart__button{color:var(--wp--preset--color--primary,#1F5C4A)}
+.rizk-cart .wc-block-mini-cart__badge{background:#1F5C4A;color:#fff}
+.wc-block-checkout .wc-block-components-address-form__country{display:none}

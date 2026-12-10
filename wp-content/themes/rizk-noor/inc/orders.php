@@ -73,3 +73,30 @@ add_action( 'admin_notices', function () {
 	}
 	echo '<div class="notice notice-error"><p><strong>ডাউনলোড নিরাপত্তা:</strong> File download method এখন "Redirect only", এতে ফাইলের লিংক শেয়ার হয়ে যেতে পারে। WooCommerce &gt; Settings &gt; Products &gt; Downloadable products-এ "Force downloads" বেছে নিন।</p></div>';
 } );
+
+/**
+ * Checkout: billing asks only for a mandatory phone number (email stays for the delivery message).
+ * Digital store, so address, name, company and postcode are not collected.
+ */
+add_filter( 'woocommerce_default_address_fields', function ( $fields ) {
+	foreach ( array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country' ) as $k ) {
+		if ( isset( $fields[ $k ] ) ) {
+			$fields[ $k ]['required'] = false;
+			$fields[ $k ]['hidden']   = true;
+		}
+	}
+	return $fields;
+}, 99 );
+add_filter( 'woocommerce_get_country_locale_default', function ( $l ) { return $l; } );
+add_filter( 'woocommerce_get_country_locale', function ( $locales ) {
+	foreach ( $locales as $cc => $loc ) {
+		foreach ( array( 'first_name', 'last_name', 'address_1', 'address_2', 'city', 'state', 'postcode' ) as $k ) {
+			$locales[ $cc ][ $k ]['required'] = false;
+			$locales[ $cc ][ $k ]['hidden']   = true;
+		}
+	}
+	return $locales;
+}, 99 );
+add_filter( 'pre_option_woocommerce_checkout_phone_field', function () { return 'required'; } );
+add_filter( 'pre_option_woocommerce_checkout_company_field', function () { return 'hidden'; } );
+add_filter( 'pre_option_woocommerce_checkout_address_2_field', function () { return 'hidden'; } );
