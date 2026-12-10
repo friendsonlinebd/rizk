@@ -155,3 +155,8 @@ add_filter( 'woocommerce_add_to_cart_redirect', function ( $url ) {
 add_filter( 'woocommerce_cart_redirect_after_error', function ( $url ) {
 	return ! empty( $_REQUEST['rizk_buy_now'] ) ? wc_get_checkout_url() : $url; // phpcs:ignore WordPress.Security.NonceVerification
 } );
+
+/** Digital goods are bought once: no quantity box. */
+add_filter( 'woocommerce_is_sold_individually', function ( $yes, $product ) {
+	return $yes || $product->is_virtual() || $product->is_downloadable();
+}, 10, 2 );

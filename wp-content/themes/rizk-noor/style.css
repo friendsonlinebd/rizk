@@ -234,3 +234,9 @@ body:has(.rizk-sticky-bar) { padding-bottom: 76px; }
 .rizk-buy-now{margin-inline-start:0}
 body .wp-block-woocommerce-add-to-cart-form form.cart{display:flex!important;flex-wrap:wrap;align-items:center;gap:.6rem}
 body .wp-block-woocommerce-add-to-cart-form form.cart .single_add_to_cart_button{margin:0!important;grid-column:auto!important}
+body .wp-block-woocommerce-add-to-cart-form form.cart .quantity{display:none!important}
+body .wp-block-woocommerce-add-to-cart-form form.cart .single_add_to_cart_button{flex:0 1 auto;min-width:11rem;text-align:center}
+body .wp-block-woocommerce-add-to-cart-form{padding-inline:0}
+body .wp-block-woocommerce-add-to-cart-form form.cart{padding:0}
+body .wp-block-woocommerce-add-to-cart-form form.cart .single_add_to_cart_button:not(.rizk-buy-now){background:transparent;color:#1F5C4A;border:2px solid #1F5C4A}
+body .wp-block-woocommerce-add-to-cart-form form.cart .rizk-buy-now{background:#1F5C4A!important;color:#fff!important;border:2px solid #1F5C4A}
