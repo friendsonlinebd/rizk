@@ -2,7 +2,8 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
-## 2026-12-11 — Mobile UI pass (not committed, not yet deployed)
+## 2026-12-11 — Mobile UI pass (deployed to dev, theme v1.1.1)
+- **Deploy:** dev.iotbangladesh.com runs on the Contabo VPS (`ssh contabo`), Docker project `~/workspace/rizq`, theme at `~/workspace/rizq/wordpress/wp-content/themes/rizk-noor` (owner www-data). Backup of the previous theme: `~/rizk-noor.bak-20261211`. Bump the `Version:` in `style.css` on every CSS change, otherwise Cloudflare serves the old file (`?ver=` cache key).
 - **Header:** hamburger moved to the far right, order logo / cart / menu; WhatsApp pill hidden on <=781px; title no longer wraps; fixes the 38px sideways scroll on every page. — `style.css`
 - **Home/hero/grids/footer:** one-column grids, smaller hero art (side paper sheet hidden), 1-col footer, scrollable tables, `overflow-x: hidden`. — `style.css`
 - **Single product page:** 20px side padding (content is `div.product`, not `main`); Add to cart and Buy now share the row at equal width on phones. — `style.css`
