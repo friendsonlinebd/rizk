@@ -1,0 +1,19 @@
+# Changelog (newest first)
+
+Format: date — what changed — why — files. Keep updating after every change.
+
+## 2026-12-11 — Mobile UI pass (not committed, not yet deployed)
+- **Header:** hamburger moved to the far right, order logo / cart / menu; WhatsApp pill hidden on <=781px; title no longer wraps; fixes the 38px sideways scroll on every page. — `style.css`
+- **Home/hero/grids/footer:** one-column grids, smaller hero art (side paper sheet hidden), 1-col footer, scrollable tables, `overflow-x: hidden`. — `style.css`
+- **Single product page:** 20px side padding (content is `div.product`, not `main`); Add to cart and Buy now share the row at equal width on phones. — `style.css`
+- **Floating WhatsApp button** sits lower so it covers less text. — `style.css`
+- **Forms (Contact Form 7):** full-width inputs, 16px text, 48px height, full-width submit; fixes fields overflowing 375px. Order-tracking form stacks fields. — `style.css`
+- **Bangla labels:** Add to cart, Description, Reviews, Category, order-tracking form text via `gettext`; cart/checkout page titles and empty-cart wording; React checkout/cart strings via inline JS translator. — `inc/orders.php`
+- **Verified on dev site (CSS/JS injected, not deployed):** header, product page, filled cart, filled checkout at 375px. Checkout layout was already fine (Nagad fields, order summary, Place Order).
+- **Left untouched on purpose:** contact and policy page content (placeholders; owner will edit).
+
+## Earlier (from git history)
+- Digital products sold individually, cleaner product buttons
+- Add to cart and Buy now buttons inline; Buy now on product pages
+- BD phone and Nagad TrxID validation, billing heading hidden, coupons off
+- Mini-cart in header, checkout/cart templates, phone-only billing

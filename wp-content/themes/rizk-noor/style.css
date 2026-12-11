@@ -240,3 +240,79 @@ body .wp-block-woocommerce-add-to-cart-form{padding-inline:0}
 body .wp-block-woocommerce-add-to-cart-form form.cart{padding:0}
 body .wp-block-woocommerce-add-to-cart-form form.cart .single_add_to_cart_button:not(.rizk-buy-now){background:transparent;color:#1F5C4A;border:2px solid #1F5C4A}
 body .wp-block-woocommerce-add-to-cart-form form.cart .rizk-buy-now{background:#1F5C4A!important;color:#fff!important;border:2px solid #1F5C4A}
+
+/* Mobile fixes: header (hamburger on the right), hero art, overflow-prone grids */
+@media (max-width: 781px) {
+  .rizk-header { padding: 10px 16px; gap: 8px; }
+  .rizk-header > .wp-block-group { gap: 8px; min-width: 0; }
+  .rizk-header > .wp-block-group:first-child { flex: 1 1 auto; }
+  .rizk-header .wp-block-site-title { font-size: 18px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rizk-header svg { width: 30px; height: 30px; flex: none; }
+  /* cart, WhatsApp, then hamburger last = far right */
+  .rizk-header .rizk-nav { order: 3; margin-inline-start: 4px; }
+  .rizk-header .rizk-cart { order: 1; margin-inline-start: 0; }
+  .rizk-header .rizk-wa-pill { order: 2; min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .rizk-nav .wp-block-navigation__responsive-container-open { padding: 8px; }
+  .rizk-nav .wp-block-navigation__responsive-container.is-menu-open { padding: 24px; }
+  .rizk-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { align-items: flex-start; gap: 18px; font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .rizk-announce { padding: 8px 12px; }
+  .rizk-announce p { font-size: 13px; line-height: 1.6; }
+  .rz-hero-grid { gap: 32px; }
+  .rz-hero-copy { flex-basis: 100%; }
+  .rz-hero-art { flex-basis: 100%; max-width: 100%; height: 420px; }
+  .rz-sheet { display: none; }
+  .rz-phone { right: auto; left: 50%; transform: translateX(-50%); width: 220px; height: 420px; }
+  .rz-phone-body { height: 340px; }
+  .rz-home h1 { font-size: 32px; }
+  .rz-home h2 { font-size: 26px; }
+  .rz-products, .rz-ventures, .rz-steps, .rz-why-cards { grid-template-columns: 1fr; }
+  .rz-trust-grid { grid-template-columns: 1fr; }
+  .rz-row-between { align-items: flex-start; }
+  .rz-band-gold h2 { font-size: 26px; }
+  .rz-chips .rizk-chip { font-size: 14px; padding: 6px 14px; }
+  .rz-final { padding: 32px 18px; }
+  .rizk-footer .is-layout-grid { grid-template-columns: 1fr !important; }
+  .wp-block-details, .rz-faq details { padding: 14px 16px; }
+  .rz-page-body table { display: block; overflow-x: auto; }
+  body .wp-block-woocommerce-add-to-cart-form form.cart .single_add_to_cart_button { flex: 1 1 0 !important; min-width: 0 !important; padding-inline: 8px; }
+}
+html, body { overflow-x: hidden; }
+
+/* Mobile round 2: single product padding, header overflow, float button */
+body.single-product .wp-site-blocks > .product,
+body.woocommerce-cart .wp-site-blocks > main,
+body.woocommerce-checkout .wp-site-blocks > main { padding-inline: 20px; box-sizing: border-box; }
+body.single-product .wp-site-blocks > .product { padding-block: 8px 48px; }
+@media (max-width: 781px) {
+  .rizk-header .rizk-wa-pill { display: none; } /* floating WhatsApp button already covers this */
+  .rizk-header { flex-wrap: nowrap !important; }
+  .rizk-header .wp-block-site-title { max-width: 42vw; }
+  .rizk-header .wp-block-site-title a { white-space: nowrap; }
+  .rizk-header > .wp-block-group { flex-wrap: nowrap !important; }
+  .rizk-header > .wp-block-group:last-child { margin-inline-start: auto; }
+  .rizk-wa-float { bottom: 24px; right: 12px; }
+  body:has(.rizk-sticky-bar) .rizk-wa-float { bottom: 90px; }
+  .wp-block-woocommerce-product-details .wc-tabs, .woocommerce-tabs ul.tabs { padding-left: 0; }
+}
+
+/* Mobile round 3: forms, cart/checkout, touch targets */
+.wpcf7 form input[type="text"], .wpcf7 form input[type="tel"], .wpcf7 form input[type="email"], .wpcf7 form input[type="url"], .wpcf7 form select, .wpcf7 form textarea { width: 100%; max-width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 16px; min-height: 48px; }
+.wpcf7 form textarea { min-height: 140px; }
+.wpcf7 form input[type="submit"] { min-height: 52px; padding: 0 28px; font-size: 17px; font-weight: 700; border-radius: 999px; background: var(--wp--preset--color--primary); color: #fff; border: 0; cursor: pointer; }
+.wpcf7 form p { margin: 0 0 14px; }
+input, select, textarea { font-size: 16px; }
+@media (max-width: 600px) {
+  .wpcf7 form input[type="submit"] { width: 100%; }
+  .wc-block-cart__submit-button, .wc-block-checkout__place-order-button { width: 100%; }
+  .wc-block-components-sidebar-layout { padding-inline: 0; }
+  .rz-page-hero h1 { overflow-wrap: anywhere; }
+  .rz-page-body { font-size: 16px; line-height: 1.8; }
+  .rz-page-body h2 { font-size: 24px; }
+  .rizk-footer a { display: inline-block; padding: 6px 0; }
+  .rizk-sticky-bar .wp-block-button, .rizk-sticky-bar .wp-block-button__link { width: 100%; justify-content: center; }
+}
+.woocommerce-form-track-order .form-row, .woocommerce-form-track-order .form-row-first, .woocommerce-form-track-order .form-row-last { float: none; width: 100%; box-sizing: border-box; }
+.woocommerce-form-track-order input.input-text { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; }
+.woocommerce-form-track-order button { min-height: 52px; padding: 0 28px; border-radius: 999px; }

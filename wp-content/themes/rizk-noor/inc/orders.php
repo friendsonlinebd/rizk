@@ -160,3 +160,80 @@ add_filter( 'woocommerce_cart_redirect_after_error', function ( $url ) {
 add_filter( 'woocommerce_is_sold_individually', function ( $yes, $product ) {
 	return $yes || $product->is_virtual() || $product->is_downloadable();
 }, 10, 2 );
+
+/* Bangla labels for WooCommerce strings that are not translated */
+add_filter( 'gettext', function ( $translated, $text, $domain ) {
+	if ( 'woocommerce' !== $domain ) {
+		return $translated;
+	}
+	static $map = array(
+		'Add to cart'  => 'কার্টে যোগ করুন',
+		'Description'  => 'বিবরণ',
+		'Reviews'      => 'রিভিউ',
+		'Category:'    => 'ক্যাটাগরি:',
+		'Categories:'  => 'ক্যাটাগরি:',
+		'Order ID'     => 'অর্ডার নম্বর',
+		'Billing email' => 'ইমেইল',
+		'Track'        => 'ট্র্যাক করুন',
+		'Found in your order confirmation email.' => 'অর্ডার কনফার্মেশন ইমেইলে পাবেন',
+		'Email you used during checkout.' => 'অর্ডারের সময় দেওয়া ইমেইল',
+		'To track your order please enter your Order ID in the box below and press the "Track" button. This was given to you on your receipt and in the confirmation email you should have received.' => 'নিচের ঘরে অর্ডার নম্বর ও ইমেইল দিয়ে "ট্র্যাক করুন" চাপুন। নম্বরটি আপনার কনফার্মেশন ইমেইলে আছে।',
+	);
+	return $map[ $text ] ?? $translated;
+}, 20, 3 );
+add_filter( 'ngettext', function ( $translated, $single, $plural, $number, $domain ) {
+	return ( 'woocommerce' === $domain && 'Reviews (%d)' === $plural ) ? 'রিভিউ (%d)' : $translated;
+}, 20, 5 );
+
+/* Bangla titles and empty-cart wording on cart/checkout pages */
+add_filter( 'the_title', function ( $title, $id = 0 ) {
+	static $map = array( 'Cart' => 'কার্ট', 'Checkout' => 'চেকআউট', 'Shop' => 'সব প্রোডাক্ট' );
+	return ( ! is_admin() && isset( $map[ $title ] ) ) ? $map[ $title ] : $title;
+}, 20, 2 );
+add_filter( 'render_block', function ( $html, $block ) {
+	if ( ! function_exists( 'is_cart' ) || ( ! is_cart() && ! is_checkout() ) ) {
+		return $html;
+	}
+	static $map = array(
+		'Your cart is empty!' => 'আপনার কার্ট খালি',
+		'Your cart is currently empty!' => 'আপনার কার্ট খালি',
+		'Return to shop'      => 'প্রোডাক্ট দেখুন',
+		'New in store'        => 'নতুন প্রোডাক্ট',
+		'Add to cart'         => 'কার্টে যোগ করুন',
+	);
+	return strtr( $html, $map );
+}, 30, 2 );
+
+/* Cart/checkout blocks render in React, so PHP gettext cannot reach them: translate the visible strings in the browser. */
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_cart' ) || ( ! is_cart() && ! is_checkout() ) ) {
+		return;
+	}
+	?>
+<script>
+(function(){
+var M={
+'Cart':'কার্ট','Checkout':'চেকআউট','Products in cart':'কার্টের প্রোডাক্ট','Estimated total':'মোট (আনুমানিক)','Proceed to Checkout':'চেকআউটে যান',
+'Contact information':'যোগাযোগের তথ্য','Email address':'ইমেইল','You are currently checking out as a guest.':'আপনি গেস্ট হিসেবে অর্ডার করছেন।',
+'Billing address':'বিলিং তথ্য','Phone':'ফোন নম্বর','Payment options':'পেমেন্ট পদ্ধতি','Add a note to your order':'অর্ডারে নোট যোগ করুন',
+'Order summary':'অর্ডারের সারাংশ','Subtotal':'সাবটোটাল','Total':'সর্বমোট','Place Order':'অর্ডার করুন','Order note':'অর্ডার নোট','Remove item':'বাদ দিন',
+'Return to shop':'প্রোডাক্ট দেখুন','Your cart is empty!':'আপনার কার্ট খালি','New in store':'নতুন প্রোডাক্ট','Terms and Conditions':'শর্তাবলি','Privacy Policy':'প্রাইভেসি পলিসি','and':'ও','Discount':'ছাড়','Coupon code':'কুপন কোড'
+};
+var P={'Email address':'ইমেইল','Phone':'ফোন নম্বর'};
+function tr(root){
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];
+ while((n=w.nextNode())){list.push(n);}
+ list.forEach(function(t){var s=t.nodeValue.trim();if(s==='and'&&!/Terms|শর্ত/.test((t.previousSibling&&t.previousSibling.textContent)||'')){return;}if(M[s]){t.nodeValue=t.nodeValue.replace(s,M[s]);}
+  else if(s.indexOf('By proceeding with your purchase you agree to our')===0){t.nodeValue=t.nodeValue.replace('By proceeding with your purchase you agree to our','অর্ডার করার মাধ্যমে আপনি আমাদের').replace('Terms and Conditions','শর্তাবলি').replace(/ and\s*$/,' ও ');}
+  else if(/^Total price for \d+/.test(s)){t.parentNode&&(t.parentNode.hidden=true);}
+  else if(/^\d+ items?$/.test(s)){t.nodeValue=s.replace(/ items?$/,'টি প্রোডাক্ট');}});
+ root.querySelectorAll('label').forEach(function(l){var s=l.textContent.trim();if(P[s]&&l.firstChild&&l.firstChild.nodeType===3){l.firstChild.nodeValue=P[s];}});
+}
+var busy=false;
+function run(){if(busy)return;busy=true;try{tr(document.querySelector('main')||document.body);}finally{busy=false;}}
+new MutationObserver(function(){run();}).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.addEventListener('DOMContentLoaded',run);run();
+})();
+</script>
+	<?php
+}, 99 );
