@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-11 (later) — v1.1.2: after live mobile check
+- Added-to-cart notice and View cart button translated and laid out; product page Category/Reviews/Description translated via render_block map. — `inc/orders.php`, `style.css`
+
 ## 2026-12-11 — Mobile UI pass (deployed to dev, theme v1.1.1)
 - **Deploy:** dev.iotbangladesh.com runs on the Contabo VPS (`ssh contabo`), Docker project `~/workspace/rizq`, theme at `~/workspace/rizq/wordpress/wp-content/themes/rizk-noor` (owner www-data). Backup of the previous theme: `~/rizk-noor.bak-20261211`. Bump the `Version:` in `style.css` on every CSS change, otherwise Cloudflare serves the old file (`?ver=` cache key).
 - **Header:** hamburger moved to the far right, order logo / cart / menu; WhatsApp pill hidden on <=781px; title no longer wraps; fixes the 38px sideways scroll on every page. — `style.css`

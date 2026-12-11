@@ -172,6 +172,11 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 		'Reviews'      => 'রিভিউ',
 		'Category:'    => 'ক্যাটাগরি:',
 		'Categories:'  => 'ক্যাটাগরি:',
+		'View cart'    => 'কার্ট দেখুন',
+		'%s has been added to your cart.' => '%s কার্টে যোগ হয়েছে।',
+		'“%s” has been added to your cart.' => '“%s” কার্টে যোগ হয়েছে।',
+		'Tags:'        => 'ট্যাগ:',
+		'Tag:'         => 'ট্যাগ:',
 		'Order ID'     => 'অর্ডার নম্বর',
 		'Billing email' => 'ইমেইল',
 		'Track'        => 'ট্র্যাক করুন',
@@ -237,3 +242,12 @@ document.addEventListener('DOMContentLoaded',run);run();
 </script>
 	<?php
 }, 99 );
+
+/* Product page: strings rendered by blocks outside the woocommerce text domain */
+add_filter( 'render_block', function ( $html ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $html;
+	}
+	$html = strtr( $html, array( 'Category:' => 'ক্যাটাগরি:', 'Categories:' => 'ক্যাটাগরি:', 'Description' => 'বিবরণ', 'Additional information' => 'অতিরিক্ত তথ্য' ) );
+	return preg_replace( '/Reviews(\s*\((\d+)\))?/', 'রিভিউ$1', $html );
+}, 40 );
