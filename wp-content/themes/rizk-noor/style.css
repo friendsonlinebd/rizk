@@ -3,7 +3,7 @@ Theme Name: Rizk Noor
 Theme URI: https://rizkdigital.example
 Author: Rizk Digital
 Description: Mobile-first Bangla block theme for Rizk Digital (design tokens v1.0 from the design plan).
-Version: 1.1.2
+Version: 1.1.3
 Requires at least: 6.5
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -281,9 +281,7 @@ body .wp-block-woocommerce-add-to-cart-form form.cart .rizk-buy-now{background:#
 html, body { overflow-x: hidden; }
 
 /* Mobile round 2: single product padding, header overflow, float button */
-body.single-product .wp-site-blocks > .product,
-body.woocommerce-cart .wp-site-blocks > main,
-body.woocommerce-checkout .wp-site-blocks > main { padding-inline: 20px; box-sizing: border-box; }
+body.single-product .wp-site-blocks > .product { padding-inline: 20px; box-sizing: border-box; }
 body.single-product .wp-site-blocks > .product { padding-block: 8px 48px; }
 @media (max-width: 781px) {
   .rizk-header .rizk-wa-pill { display: none; } /* floating WhatsApp button already covers this */
@@ -319,3 +317,33 @@ input, select, textarea { font-size: 16px; }
 .woocommerce-message, .wc-block-components-notice-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .woocommerce-message .button, .wc-block-components-notice-banner .button, .woocommerce-message a.button { margin-inline-start: auto; min-height: 44px; padding: 0 18px; white-space: nowrap; }
 @media (max-width: 600px) { body .wp-block-woocommerce-add-to-cart-form form.cart .single_add_to_cart_button { font-size: 15px; line-height: 1.3; } }
+
+/* v1.1.3: notice + View cart pill, mini-cart drawer, compact checkout */
+.woocommerce-message, .woocommerce-info, .wc-block-components-notice-banner { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 12px; padding: 12px 14px !important; border-radius: 14px; font-size: 15px; line-height: 1.5; }
+.woocommerce-message::before { position: static !important; flex: none; margin: 0 !important; }
+.woocommerce-message .wc-forward, .woocommerce-message a.button, .woocommerce-message .button { order: 3; margin: 0 0 0 auto !important; flex: none; min-height: 40px !important; padding: 0 16px !important; border-radius: 999px !important; background: var(--wp--preset--color--primary) !important; color: #fff !important; border: 0 !important; font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration: none !important; display: inline-flex; align-items: center; box-shadow: none; }
+.woocommerce-message .wc-forward::after { content: " →"; white-space: pre; }
+@media (max-width: 480px) { .woocommerce-message { flex-wrap: wrap !important; } .woocommerce-message .wc-forward, .woocommerce-message a.button { width: 100%; justify-content: center; margin: 4px 0 0 !important; } }
+/* mini-cart drawer */
+.wc-block-components-drawer__content { padding: 16px 16px 0; box-sizing: border-box; }
+.wc-block-components-drawer__close-wrapper { right: 10px !important; top: 10px !important; }
+.wc-block-components-drawer__close { min-height: 40px !important; width: 40px; padding: 0 !important; border-radius: 50% !important; }
+.wc-block-mini-cart__title, .wp-block-woocommerce-mini-cart-title-block { font-size: 20px; margin: 0 48px 12px 0; }
+.wc-block-mini-cart__footer-actions { gap: 10px; }
+.wc-block-mini-cart__footer-actions .wc-block-components-button { min-height: 48px; padding: 0 12px !important; font-size: 16px; flex: 1 1 0; }
+.wc-block-mini-cart__footer { padding-bottom: 20px; }
+body:has(.wc-block-components-drawer__screen-overlay) .rizk-wa-float { display: none; }
+/* checkout: compact */
+.wc-block-checkout .wc-block-components-checkout-step { margin: 0 0 12px; padding-left: 0; }
+.wc-block-checkout .wc-block-components-checkout-step__container { margin-top: 0; }
+.wc-block-checkout .wc-block-components-checkout-step__heading { margin: 0 0 8px; }
+.wc-block-checkout .wc-block-components-checkout-step__title { font-size: 17px; }
+.wc-block-checkout .wc-block-components-text-input, .wc-block-checkout .wc-block-components-form .wc-block-components-text-input { margin-top: 10px; }
+.wc-block-checkout .wc-block-components-text-input input { min-height: 50px; font-size: 16px; }
+.wc-block-checkout .wc-block-components-checkout-step__description, .wc-block-checkout .wc-block-checkout__guest-checkout-notice { margin: 4px 0 0; font-size: 13px; }
+.wc-block-checkout .wc-block-checkout__add-note, .wc-block-checkout .wc-block-checkout__terms { margin: 10px 0; }
+.wc-block-checkout .wc-block-components-radio-control-accordion-content { padding: 8px 12px 12px; }
+.wc-block-checkout .wc-block-components-order-summary .wc-block-components-order-summary-item { padding: 10px 0; }
+.wc-block-checkout .wc-block-checkout__actions { padding: 8px 0 0; }
+.wc-block-checkout .wc-block-components-checkout-place-order-button { width: 100%; min-height: 54px; }
+.wc-block-checkout .wc-block-components-sidebar-layout, .wc-block-cart.wc-block-components-sidebar-layout { margin: 0; padding: 0; }

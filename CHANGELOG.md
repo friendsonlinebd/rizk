@@ -2,6 +2,12 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-11 (evening) — v1.1.3: feedback from real phone
+- Added-to-cart notice: Bangla text (the `_n` plural string needed `wc_add_to_cart_message_html`), icon + text + pill-style 'কার্ট দেখুন' button on one row.
+- Mini-cart drawer: translated (title, Subtotal, Cart, Checkout) by running the inline translator on every page; close button no longer clipped; WhatsApp float hidden while the drawer is open.
+- Checkout compact: tighter step spacing, smaller headings, 50px inputs, full-width Place Order. Removed my earlier extra side padding on cart/checkout `main` (it doubled the page padding). — `style.css`
+- How-to-order template now uses the same hero + padded body as other pages (text was touching the screen edge). — `templates/page-how-to-order.html`
+
 ## 2026-12-11 (later) — v1.1.2: after live mobile check
 - Shorter order-status placeholders so they are not cut off on phones.
 - Added-to-cart notice and View cart button translated and laid out; product page Category/Reviews/Description translated via render_block map. — `inc/orders.php`, `style.css`

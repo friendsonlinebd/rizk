@@ -211,9 +211,6 @@ add_filter( 'render_block', function ( $html, $block ) {
 
 /* Cart/checkout blocks render in React, so PHP gettext cannot reach them: translate the visible strings in the browser. */
 add_action( 'wp_footer', function () {
-	if ( ! function_exists( 'is_cart' ) || ( ! is_cart() && ! is_checkout() ) ) {
-		return;
-	}
 	?>
 <script>
 (function(){
@@ -222,7 +219,7 @@ var M={
 'Contact information':'যোগাযোগের তথ্য','Email address':'ইমেইল','You are currently checking out as a guest.':'আপনি গেস্ট হিসেবে অর্ডার করছেন।',
 'Billing address':'বিলিং তথ্য','Phone':'ফোন নম্বর','Payment options':'পেমেন্ট পদ্ধতি','Add a note to your order':'অর্ডারে নোট যোগ করুন',
 'Order summary':'অর্ডারের সারাংশ','Subtotal':'সাবটোটাল','Total':'সর্বমোট','Place Order':'অর্ডার করুন','Order note':'অর্ডার নোট','Remove item':'বাদ দিন',
-'Return to shop':'প্রোডাক্ট দেখুন','Your cart is empty!':'আপনার কার্ট খালি','New in store':'নতুন প্রোডাক্ট','Terms and Conditions':'শর্তাবলি','Privacy Policy':'প্রাইভেসি পলিসি','and':'ও','Discount':'ছাড়','Coupon code':'কুপন কোড'
+'Return to shop':'প্রোডাক্ট দেখুন','Your cart is empty!':'আপনার কার্ট খালি','New in store':'নতুন প্রোডাক্ট','Your cart is currently empty!':'আপনার কার্ট খালি','Subtotal:':'সাবটোটাল','Terms and Conditions':'শর্তাবলি','Privacy Policy':'প্রাইভেসি পলিসি','and':'ও','Discount':'ছাড়','Coupon code':'কুপন কোড'
 };
 var P={'Email address':'ইমেইল','Phone':'ফোন নম্বর'};
 function tr(root){
@@ -231,11 +228,11 @@ function tr(root){
  list.forEach(function(t){var s=t.nodeValue.trim();if(s==='and'&&!/Terms|শর্ত/.test((t.previousSibling&&t.previousSibling.textContent)||'')){return;}if(M[s]){t.nodeValue=t.nodeValue.replace(s,M[s]);}
   else if(s.indexOf('By proceeding with your purchase you agree to our')===0){t.nodeValue=t.nodeValue.replace('By proceeding with your purchase you agree to our','অর্ডার করার মাধ্যমে আপনি আমাদের').replace('Terms and Conditions','শর্তাবলি').replace(/ and\s*$/,' ও ');}
   else if(/^Total price for \d+/.test(s)){t.parentNode&&(t.parentNode.hidden=true);}
-  else if(/^\d+ items?$/.test(s)){t.nodeValue=s.replace(/ items?$/,'টি প্রোডাক্ট');}});
+  else if(/^Your cart \(items?: (\d+)\)$/.test(s)){t.nodeValue='আপনার কার্ট ('+s.match(/(\d+)/)[1]+'টি)';}else if(/^\d+ items?$/.test(s)){t.nodeValue=s.replace(/ items?$/,'টি প্রোডাক্ট');}});
  root.querySelectorAll('label').forEach(function(l){var s=l.textContent.trim();if(P[s]&&l.firstChild&&l.firstChild.nodeType===3){l.firstChild.nodeValue=P[s];}});
 }
 var busy=false;
-function run(){if(busy)return;busy=true;try{tr(document.querySelector('main')||document.body);}finally{busy=false;}}
+function run(){if(busy)return;busy=true;try{tr(document.body);}finally{busy=false;}}
 new MutationObserver(function(){run();}).observe(document.body,{childList:true,subtree:true,characterData:true});
 document.addEventListener('DOMContentLoaded',run);run();
 })();
@@ -251,3 +248,12 @@ add_filter( 'render_block', function ( $html ) {
 	$html = strtr( $html, array( 'Category:' => 'ক্যাটাগরি:', 'Categories:' => 'ক্যাটাগরি:', 'Description' => 'বিবরণ', 'Additional information' => 'অতিরিক্ত তথ্য' ) );
 	return preg_replace( '/Reviews(\s*\((\d+)\))?/', 'রিভিউ$1', $html );
 }, 40 );
+
+/* Added-to-cart notice: Bangla text and a clean View cart button */
+add_filter( 'wc_add_to_cart_message_html', function ( $message ) {
+	return strtr( $message, array(
+		'has been added to your cart.' => 'কার্টে যোগ হয়েছে।',
+		'have been added to your cart.' => 'কার্টে যোগ হয়েছে।',
+		'View cart' => 'কার্ট দেখুন',
+	) );
+}, 20 );
