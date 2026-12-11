@@ -2,6 +2,10 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — v1.1.6: hero slider
+- Home hero was blank on phones: my earlier 600px rule hid the only hero art (`.rz-sheet`). The fallback card is now shown on phones.
+- New hero slider: dynamic block `rizk/hero-slider` (in `templates/front-page.html`), admin page **Appearance > Hero Slider** (media picker, drag to reorder, max 12). 0 images = fallback card, 1 = static image, 2+ = swipe/scroll-snap slider with dots, arrows (desktop), 5s autoplay that pauses on touch/hover and respects reduced-motion. — `inc/hero-slider.php`, `functions.php`, `templates/front-page.html`, `style.css`
+
 ## 2026-12-11 (night) — v1.1.5
 - Notice banners (`.wc-block-components-notice-banner`, used for success and error): View cart is now a green pill on the right.
 
