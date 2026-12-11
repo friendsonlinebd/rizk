@@ -173,6 +173,8 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 		'Category:'    => 'ক্যাটাগরি:',
 		'Categories:'  => 'ক্যাটাগরি:',
 		'View cart'    => 'কার্ট দেখুন',
+		'You cannot add another "%s" to your cart.' => 'এই প্রোডাক্ট "%s" আপনার কার্টে আগেই আছে।',
+		'The following problems were found:' => 'কিছু সমস্যা পাওয়া গেছে:',
 		'%s has been added to your cart.' => '%s কার্টে যোগ হয়েছে।',
 		'“%s” has been added to your cart.' => '“%s” কার্টে যোগ হয়েছে।',
 		'Tags:'        => 'ট্যাগ:',
@@ -219,7 +221,7 @@ var M={
 'Contact information':'যোগাযোগের তথ্য','Email address':'ইমেইল','You are currently checking out as a guest.':'আপনি গেস্ট হিসেবে অর্ডার করছেন।',
 'Billing address':'বিলিং তথ্য','Phone':'ফোন নম্বর','Payment options':'পেমেন্ট পদ্ধতি','Add a note to your order':'অর্ডারে নোট যোগ করুন',
 'Order summary':'অর্ডারের সারাংশ','Subtotal':'সাবটোটাল','Total':'সর্বমোট','Place Order':'অর্ডার করুন','Order note':'অর্ডার নোট','Remove item':'বাদ দিন',
-'Return to shop':'প্রোডাক্ট দেখুন','Your cart is empty!':'আপনার কার্ট খালি','New in store':'নতুন প্রোডাক্ট','Your cart is currently empty!':'আপনার কার্ট খালি','Subtotal:':'সাবটোটাল','Terms and Conditions':'শর্তাবলি','Privacy Policy':'প্রাইভেসি পলিসি','and':'ও','Discount':'ছাড়','Coupon code':'কুপন কোড'
+'Return to shop':'প্রোডাক্ট দেখুন','Your cart is empty!':'আপনার কার্ট খালি','New in store':'নতুন প্রোডাক্ট','Your cart is currently empty!':'আপনার কার্ট খালি','Subtotal:':'সাবটোটাল','Your cart':'আপনার কার্ট','Terms and Conditions':'শর্তাবলি','Privacy Policy':'প্রাইভেসি পলিসি','and':'ও','Discount':'ছাড়','Coupon code':'কুপন কোড'
 };
 var P={'Email address':'ইমেইল','Phone':'ফোন নম্বর'};
 function tr(root){
@@ -228,7 +230,7 @@ function tr(root){
  list.forEach(function(t){var s=t.nodeValue.trim();if(s==='and'&&!/Terms|শর্ত/.test((t.previousSibling&&t.previousSibling.textContent)||'')){return;}if(M[s]){t.nodeValue=t.nodeValue.replace(s,M[s]);}
   else if(s.indexOf('By proceeding with your purchase you agree to our')===0){t.nodeValue=t.nodeValue.replace('By proceeding with your purchase you agree to our','অর্ডার করার মাধ্যমে আপনি আমাদের').replace('Terms and Conditions','শর্তাবলি').replace(/ and\s*$/,' ও ');}
   else if(/^Total price for \d+/.test(s)){t.parentNode&&(t.parentNode.hidden=true);}
-  else if(/^Your cart \(items?: (\d+)\)$/.test(s)){t.nodeValue='আপনার কার্ট ('+s.match(/(\d+)/)[1]+'টি)';}else if(/^\d+ items?$/.test(s)){t.nodeValue=s.replace(/ items?$/,'টি প্রোডাক্ট');}});
+  else if(/^\(items?: (\d+)\)$/.test(s)){t.nodeValue='('+s.match(/(\d+)/)[1]+'টি)';}else if(/^\d+ items?$/.test(s)){t.nodeValue=s.replace(/ items?$/,'টি প্রোডাক্ট');}});
  root.querySelectorAll('label').forEach(function(l){var s=l.textContent.trim();if(P[s]&&l.firstChild&&l.firstChild.nodeType===3){l.firstChild.nodeValue=P[s];}});
 }
 var busy=false;

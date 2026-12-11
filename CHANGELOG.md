@@ -2,6 +2,10 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-11 (night) — v1.1.4
+- Mini-cart drawer title translated (title and item counter are separate spans). The WhatsApp chat button (plugin Click to Chat, `#ht-ctc-chat`) is hidden while the drawer or mobile menu is open and on the checkout page, where it covered the Place Order area.
+- 'You cannot add another…' error and its View cart button: Bangla text, clean layout (products are sold individually, so re-adding shows this).
+
 ## 2026-12-11 (evening) — v1.1.3: feedback from real phone
 - Added-to-cart notice: Bangla text (the `_n` plural string needed `wc_add_to_cart_message_html`), icon + text + pill-style 'কার্ট দেখুন' button on one row.
 - Mini-cart drawer: translated (title, Subtotal, Cart, Checkout) by running the inline translator on every page; close button no longer clipped; WhatsApp float hidden while the drawer is open.
