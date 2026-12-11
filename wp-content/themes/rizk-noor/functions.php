@@ -4,6 +4,7 @@
  */
 
 require_once get_theme_file_path( 'inc/shop.php' );
+require_once get_theme_file_path( 'inc/hero-slider.php' );
 require_once get_theme_file_path( 'inc/orders.php' );
 require_once get_theme_file_path( 'inc/seo.php' );
 require_once get_theme_file_path( 'inc/security.php' );
