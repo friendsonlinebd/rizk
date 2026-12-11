@@ -3,6 +3,7 @@
 Format: date — what changed — why — files. Keep updating after every change.
 
 ## 2026-12-11 (later) — v1.1.2: after live mobile check
+- Shorter order-status placeholders so they are not cut off on phones.
 - Added-to-cart notice and View cart button translated and laid out; product page Category/Reviews/Description translated via render_block map. — `inc/orders.php`, `style.css`
 
 ## 2026-12-11 — Mobile UI pass (deployed to dev, theme v1.1.1)

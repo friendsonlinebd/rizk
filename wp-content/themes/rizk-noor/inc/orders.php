@@ -180,8 +180,8 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 		'Order ID'     => 'অর্ডার নম্বর',
 		'Billing email' => 'ইমেইল',
 		'Track'        => 'ট্র্যাক করুন',
-		'Found in your order confirmation email.' => 'অর্ডার কনফার্মেশন ইমেইলে পাবেন',
-		'Email you used during checkout.' => 'অর্ডারের সময় দেওয়া ইমেইল',
+		'Found in your order confirmation email.' => 'যেমন #1234',
+		'Email you used during checkout.' => 'আপনার ইমেইল',
 		'To track your order please enter your Order ID in the box below and press the "Track" button. This was given to you on your receipt and in the confirmation email you should have received.' => 'নিচের ঘরে অর্ডার নম্বর ও ইমেইল দিয়ে "ট্র্যাক করুন" চাপুন। নম্বরটি আপনার কনফার্মেশন ইমেইলে আছে।',
 	);
 	return $map[ $text ] ?? $translated;
