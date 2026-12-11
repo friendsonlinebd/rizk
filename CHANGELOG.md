@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-11 (night) — v1.1.5
+- Notice banners (`.wc-block-components-notice-banner`, used for success and error): View cart is now a green pill on the right.
+
 ## 2026-12-11 (night) — v1.1.4
 - Mini-cart drawer title translated (title and item counter are separate spans). The WhatsApp chat button (plugin Click to Chat, `#ht-ctc-chat`) is hidden while the drawer or mobile menu is open and on the checkout page, where it covered the Place Order area.
 - 'You cannot add another…' error and its View cart button: Bangla text, clean layout (products are sold individually, so re-adding shows this).

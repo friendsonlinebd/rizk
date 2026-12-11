@@ -3,7 +3,7 @@ Theme Name: Rizk Noor
 Theme URI: https://rizkdigital.example
 Author: Rizk Digital
 Description: Mobile-first Bangla block theme for Rizk Digital (design tokens v1.0 from the design plan).
-Version: 1.1.4
+Version: 1.1.5
 Requires at least: 6.5
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -355,3 +355,9 @@ body:has(.wc-block-components-drawer__screen-overlay) #ht-ctc-chat, body:has(.wp
 .woocommerce-error li { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .woocommerce-error .button.wc-forward { min-height: 36px !important; padding: 0 14px !important; border-radius: 999px !important; background: var(--wp--preset--color--primary) !important; color: #fff !important; border: 0 !important; font-size: 14px; white-space: nowrap; }
 .woocommerce-error .button.wc-forward::after { content: " →"; white-space: pre; }
+/* v1.1.5: block-style notice banners (success + error) with a View cart pill */
+.wc-block-components-notice-banner { align-items: flex-start !important; }
+.wc-block-components-notice-banner > svg { flex: none; margin-top: 2px; }
+.wc-block-components-notice-banner__content { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wc-block-components-notice-banner .button.wc-forward, .wc-block-components-notice-banner a.wc-forward { order: 2; margin: 0 0 0 auto !important; min-height: 38px !important; padding: 0 16px !important; border-radius: 999px !important; background: var(--wp--preset--color--primary) !important; color: #fff !important; border: 0 !important; font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration: none !important; display: inline-flex; align-items: center; box-shadow: none; }
+.wc-block-components-notice-banner .button.wc-forward::after { content: " →"; white-space: pre; }
