@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — v1.1.7: mini-cart close button
+- The drawer's close (X) button showed only a dot: its SVG was squeezed to ~6px wide by flex. Fixed with a 44px flex-centred button and a fixed 24px icon. — `style.css`
+
 ## 2026-12-12 — v1.1.6: hero slider
 - Home hero was blank on phones: my earlier 600px rule hid the only hero art (`.rz-sheet`). The fallback card is now shown on phones.
 - New hero slider: dynamic block `rizk/hero-slider` (in `templates/front-page.html`), admin page **Appearance > Hero Slider** (media picker, drag to reorder, max 12). 0 images = fallback card, 1 = static image, 2+ = swipe/scroll-snap slider with dots, arrows (desktop), 5s autoplay that pauses on touch/hover and respects reduced-motion. — `inc/hero-slider.php`, `functions.php`, `templates/front-page.html`, `style.css`
