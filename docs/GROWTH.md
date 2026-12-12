@@ -28,3 +28,9 @@ Security note: CF-Connecting-IP is trusted only when the direct peer is private/
 - DB backup: `~/rizk-db-backup-20261212.sql` on the VPS. WP-CLI installed inside container `rizq-web-1` (`docker exec rizq-web-1 wp --allow-root --path=/var/www/html ...`; lost if the image is rebuilt).
 - Installed + activated (no IDs/keys entered yet, so they send nothing): pixelyoursite 11.4.8, duracelltomi-google-tag-manager 2.1.2, woo-cart-abandonment-recovery 2.2.3, woocommerce-pdf-invoices-packing-slips 6.0.1, uddoktapay-gateway 2.7.0.
 - NOT done: Redis, Cloudflare cache rule, plugin settings (need owner IDs/keys), mPDF + Bangla font test, Bangla cart-recovery emails, theme v1.2.0 deploy.
+
+## Update 2026-12-12 (later): Phase 0 partly done
+- Theme v1.2.0 pushed to main and deployed to dev (close-button fix v1.1.7 verified live: icon 24px in a 44px button).
+- Redis: `redis:7-alpine` service added to `~/workspace/rizq/compose.yml`; `Dockerfile` installs phpredis via install-php-extensions; `WP_REDIS_HOST=redis` in WORDPRESS_CONFIG_EXTRA. Redis Object Cache plugin active, status Connected. Backups: `compose.yml.bak-20261212`, `Dockerfile.bak-20261212`. /shop/ went from ~6.6s to ~1.4s.
+- WP-CLI lives in the container only (`/usr/local/bin/wp`); re-download after any rebuild.
+- STILL OPEN: Cloudflare Cache Rule (owner, dashboard) and Caddy Cloudflare-only restriction; plugin settings (need owner IDs/keys).

@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — Phase 0 server work (no theme change)
+- Deployed v1.2.0 to dev. Added Redis container + phpredis + Redis Object Cache plugin on the VPS (compose/Dockerfile backed up). Shop page load ~6.6s to ~1.4s. Details in `docs/GROWTH.md`.
+
 ## 2026-12-12 — v1.2.0: growth foundation (theme side)
 - New `inc/growth.php`: real visitor IP from Cloudflare header, no-cache headers on cart/checkout/account/order-received, phone to 8801… helper for PixelYourSite, Bangla thank-you extras.
 - Dev server: installed and activated PixelYourSite, GTM4WP, Cart Abandonment Recovery, WP Overnight PDF Invoices, UddoktaPay (unconfigured). DB backup taken first. Details in `docs/GROWTH.md`.
