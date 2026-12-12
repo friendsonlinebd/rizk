@@ -2,6 +2,11 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — Demo store: cover images and sample download
+- What: 4 cover images (theme colours, no Bangla text since local Pillow has no complex-script shaping) and a 1-page sample PDF in `scripts/demo-assets/`; new idempotent `scripts/demo-media.php` attaches them to the ডেমো products (images #104–107 on dev) and makes them downloadable (file in protected `woocommerce_uploads/rizk-demo/`, limit 5, expiry 30 days).
+- Why: the launch plan's first step is a demo-store screen recording; blank products and no file made the demo look unfinished and the delivery untestable.
+- Checked: shop at 375px shows the covers, no sideways scroll; direct PDF URL returns 403. Not done (owner): bKash number/gateway, SMTP (`woocommerce_email_from_address` is still admin@rizk.test).
+
 ## 2026-12-12 — Launch and marketing plan for selling the site
 - New report `reports/ওয়েবসাইট বিক্রির লঞ্চ ও মার্কেটিং প্ল্যান.md` (Bangla): segments, competitors with BDT prices, packages, 30-day content calendar, Meta ad test, lead scripts, unit economics, dated timeline to Ramadan 2027. Research notes in `research_notes/` (gitignored). No site code changed.
 
