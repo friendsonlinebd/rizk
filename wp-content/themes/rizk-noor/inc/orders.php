@@ -169,6 +169,7 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 	static $map = array(
 		'Add to cart'  => 'কার্টে যোগ করুন',
 		'Description'  => 'বিবরণ',
+		'Related products' => 'সম্পর্কিত প্রোডাক্ট',
 		'Reviews'      => 'রিভিউ',
 		'Category:'    => 'ক্যাটাগরি:',
 		'Categories:'  => 'ক্যাটাগরি:',

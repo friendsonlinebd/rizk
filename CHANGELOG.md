@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — v1.3.5: product page recheck
+- Rechecked the option product at 375px and desktop: buttons fine. Fixed 'Related products' (now সম্পর্কিত প্রোডাক্ট) and hid the duplicate 'অতিরিক্ত তথ্য' heading under the tab. Still English: category name 'Uncategorized' (a database value). — `inc/orders.php`, `style.css`
+
 ## 2026-12-12 — v1.3.3–1.3.4: product page buttons on phones
 - Problem: on phones the 'কার্টে যোগ করুন' and 'এখনই কিনুন' buttons sat side by side and wrapped to 3 lines, and the buy button was squeezed.
 - Fix: below 600px both buttons stack full width (52px tall, text on one line); 'এখনই কিনুন' (buy now) goes first; variation select 48px. Gallery capped at 280px on phones. Checked at 375px on a variable and a simple product: both buttons 335×52, no sideways scroll.
