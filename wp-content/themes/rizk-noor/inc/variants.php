@@ -60,6 +60,14 @@ add_filter( 'frontpage_template_hierarchy', function ( $templates ) {
 	return $templates;
 } );
 
+/** Funnel: the slim header (logo only, no menu or mini-cart) on every page. */
+add_filter( 'render_block_data', function ( $block ) {
+	if ( 'core/template-part' === ( $block['blockName'] ?? '' ) && 'header' === ( $block['attrs']['slug'] ?? '' ) && 'funnel' === rizk_variant() ) {
+		$block['attrs']['slug'] = 'header-funnel';
+	}
+	return $block;
+} );
+
 /** Funnel: there is no cart page, people go straight to checkout (or back to the landing page). */
 add_action( 'template_redirect', function () {
 	if ( 'funnel' !== rizk_variant() || ! function_exists( 'is_cart' ) || ! is_cart() ) {
@@ -131,9 +139,15 @@ add_filter( 'gettext', function ( $t, $text, $domain ) {
 		'This product has multiple variants. The options may be chosen on the product page' => 'এই প্রোডাক্টের একাধিক অপশন আছে। প্রোডাক্ট পেজে অপশন বেছে নিন',
 		'Please select some product options before adding this product to your cart.' => 'কার্টে যোগ করার আগে অপশন বেছে নিন।',
 		'Sorry, this product is unavailable. Please choose a different combination.' => 'দুঃখিত, এই অপশনটি পাওয়া যাচ্ছে না। অন্য অপশন বেছে নিন।',
+		'Price range: %1$s through %2$s' => 'দাম: %1$s থেকে %2$s',
 	);
 	return isset( $map[ $text ] ) ? $map[ $text ] : $t;
 }, 20, 3 );
+
+/** Breadcrumb "Home". */
+add_filter( 'gettext_with_context', function ( $t, $text, $context, $domain ) {
+	return ( 'woocommerce' === $domain && 'Home' === $text && 'breadcrumb' === $context ) ? 'হোম' : $t;
+}, 20, 4 );
 
 /* ---------- Admin: Appearance > Rizk Setup ---------- */
 

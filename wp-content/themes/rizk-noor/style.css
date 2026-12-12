@@ -396,7 +396,7 @@ body:has(.wc-block-components-drawer__screen-overlay) #ht-ctc-chat, body:has(.wp
 
 /* v1.3.0: funnel variant (single-product landing page) */
 .rizk-header-funnel { justify-content: center; }
-.rz-funnel-hero { padding: 40px 0 32px; }
+.rz-funnel-hero { padding: 48px 48px 40px; }
 .rz-funnel-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
 .rz-funnel-copy h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.3; margin: 12px 0; }
 .rz-funnel-price { font-size: 26px; font-weight: 700; margin: 16px 0; color: var(--wp--preset--color--primary); }
@@ -407,6 +407,7 @@ body:has(.wc-block-components-drawer__screen-overlay) #ht-ctc-chat, body:has(.wp
 .rz-funnel-body { max-width: 760px; line-height: 1.8; }
 .rz-funnel-bar { display: none; }
 @media (max-width: 600px) {
+  .rz-funnel-hero { padding: 28px 20px 24px; }
   .rz-funnel-grid { grid-template-columns: 1fr; gap: 20px; }
   .rz-funnel-art { order: -1; }
   .rz-funnel-cta { width: 100%; justify-content: center; }
