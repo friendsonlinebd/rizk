@@ -2,6 +2,11 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — v1.2.0: growth foundation (theme side)
+- New `inc/growth.php`: real visitor IP from Cloudflare header, no-cache headers on cart/checkout/account/order-received, phone to 8801… helper for PixelYourSite, Bangla thank-you extras.
+- Dev server: installed and activated PixelYourSite, GTM4WP, Cart Abandonment Recovery, WP Overnight PDF Invoices, UddoktaPay (unconfigured). DB backup taken first. Details in `docs/GROWTH.md`.
+- New `templates/order-confirmation.html` (Bangla thank-you page) and its CSS. Plan + checklist in `docs/GROWTH.md`. — `functions.php`, `style.css`
+
 ## 2026-12-12 — v1.1.7: mini-cart close button
 - The drawer's close (X) button showed only a dot: its SVG was squeezed to ~6px wide by flex. Fixed with a 44px flex-centred button and a fixed 24px icon. — `style.css`
 

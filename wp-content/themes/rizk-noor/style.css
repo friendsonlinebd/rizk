@@ -3,7 +3,7 @@ Theme Name: Rizk Noor
 Theme URI: https://rizkdigital.example
 Author: Rizk Digital
 Description: Mobile-first Bangla block theme for Rizk Digital (design tokens v1.0 from the design plan).
-Version: 1.1.7
+Version: 1.2.0
 Requires at least: 6.5
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -386,3 +386,10 @@ body:has(.wc-block-components-drawer__screen-overlay) #ht-ctc-chat, body:has(.wp
 /* v1.1.7: mini-cart close button — icon was squeezed to ~6px wide */
 .wc-block-components-drawer__close { display: inline-flex !important; align-items: center; justify-content: center; width: 44px !important; height: 44px !important; min-height: 44px !important; min-width: 44px; padding: 0 !important; background: transparent; }
 .wc-block-components-drawer__close svg { flex: 0 0 24px; width: 24px !important; height: 24px !important; min-width: 24px; fill: currentColor; }
+
+/* v1.2.0: thank-you page */
+.rz-thanks-box { margin: 24px 0; padding: 16px 20px; border-radius: var(--wp--custom--radius--input); border: 1px solid var(--wp--preset--color--input-border); background: var(--wp--preset--color--surface); line-height: 1.7; }
+.rz-thanks-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.rz-thanks-links a { text-decoration: none; }
+.rz-thanks .wc-block-order-confirmation-status { margin-bottom: 16px; }
+@media (max-width: 600px) { .rz-thanks-links a { width: 100%; justify-content: center; } }
