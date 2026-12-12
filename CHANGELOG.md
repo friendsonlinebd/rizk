@@ -2,6 +2,11 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — v1.3.3–1.3.4: product page buttons on phones
+- Problem: on phones the 'কার্টে যোগ করুন' and 'এখনই কিনুন' buttons sat side by side and wrapped to 3 lines, and the buy button was squeezed.
+- Fix: below 600px both buttons stack full width (52px tall, text on one line); 'এখনই কিনুন' (buy now) goes first; variation select 48px. Gallery capped at 280px on phones. Checked at 375px on a variable and a simple product: both buttons 335×52, no sideways scroll.
+- Files: `style.css` (end of file). Not yet checked: desktop layout of the same buttons (only the phone rules changed).
+
 ## 2026-12-12 — Demo products script
 - `scripts/demo-products.php`: creates 3 simple ডেমো products and 1 variable (PDF / এডিটেবল) product. Idempotent, skips existing names. Run: `wp eval-file scripts/demo-products.php --allow-root` inside `rizq-web-1`. Ran on dev (IDs 98–101). Products have no files attached yet.
 
