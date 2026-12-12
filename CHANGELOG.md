@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — Launch and marketing plan for selling the site
+- New report `reports/ওয়েবসাইট বিক্রির লঞ্চ ও মার্কেটিং প্ল্যান.md` (Bangla): segments, competitors with BDT prices, packages, 30-day content calendar, Meta ad test, lead scripts, unit economics, dated timeline to Ramadan 2027. Research notes in `research_notes/` (gitignored). No site code changed.
+
 ## 2026-12-12 — v1.3.5: product page recheck
 - Rechecked the option product at 375px and desktop: buttons fine. Fixed 'Related products' (now সম্পর্কিত প্রোডাক্ট) and hid the duplicate 'অতিরিক্ত তথ্য' heading under the tab. Still English: category name 'Uncategorized' (a database value). — `inc/orders.php`, `style.css`
 
