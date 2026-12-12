@@ -1,0 +1,13 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "login" },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" } },
+    { "step": "installTheme", "themeData": { "resource": "url", "url": "https://github.com/friendsonlinebd/rizk/releases/latest/download/rizk-noor.zip" }, "options": { "activate": true } },
+    { "step": "setSiteOptions", "options": { "blogname": "রিযক ডিজিটাল ডেমো" } },
+    { "step": "wp-cli", "command": "wp rizk setup --variant=funnel --demo" }
+  ]
+}

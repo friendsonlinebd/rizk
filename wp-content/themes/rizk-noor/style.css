@@ -3,7 +3,7 @@ Theme Name: Rizk Noor
 Theme URI: https://rizkdigital.example
 Author: Rizk Digital
 Description: Mobile-first Bangla block theme for Rizk Digital (design tokens v1.0 from the design plan).
-Version: 1.2.0
+Version: 1.3.0
 Requires at least: 6.5
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -393,3 +393,28 @@ body:has(.wc-block-components-drawer__screen-overlay) #ht-ctc-chat, body:has(.wp
 .rz-thanks-links a { text-decoration: none; }
 .rz-thanks .wc-block-order-confirmation-status { margin-bottom: 16px; }
 @media (max-width: 600px) { .rz-thanks-links a { width: 100%; justify-content: center; } }
+
+/* v1.3.0: funnel variant (single-product landing page) */
+.rizk-header-funnel { justify-content: center; }
+.rz-funnel-hero { padding: 40px 0 32px; }
+.rz-funnel-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.rz-funnel-copy h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.3; margin: 12px 0; }
+.rz-funnel-price { font-size: 26px; font-weight: 700; margin: 16px 0; color: var(--wp--preset--color--primary); }
+.rz-funnel-price del { opacity: .55; font-size: .7em; margin-right: 8px; }
+.rz-funnel-price ins { text-decoration: none; }
+.rz-funnel-cta { min-height: 52px; text-decoration: none; }
+.rz-funnel-img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.rz-funnel-body { max-width: 760px; line-height: 1.8; }
+.rz-funnel-bar { display: none; }
+@media (max-width: 600px) {
+  .rz-funnel-grid { grid-template-columns: 1fr; gap: 20px; }
+  .rz-funnel-art { order: -1; }
+  .rz-funnel-cta { width: 100%; justify-content: center; }
+  .rz-funnel-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--wp--preset--color--surface); border-top: 1px solid var(--wp--preset--color--input-border); box-shadow: 0 -4px 16px rgba(0,0,0,.06); }
+  .rz-funnel-bar span { font-weight: 700; font-size: 18px; }
+  .rz-funnel-bar .rz-btn-gold { min-height: 48px; padding: 0 22px; text-decoration: none; }
+  .rz-variant-funnel .wp-site-blocks { padding-bottom: 72px; }
+  .rz-variant-funnel #ht-ctc-chat { bottom: 84px !important; }
+}
+/* variable products: attribute selectors */
+.rz-variant-variable .variations select, .variations select { min-height: 48px; font-size: 16px; width: 100%; max-width: 360px; }

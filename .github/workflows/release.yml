@@ -1,0 +1,26 @@
+name: Release theme
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Tests
+        run: npm test
+      - name: Tag must match style.css Version
+        run: |
+          V=$(grep -m1 '^Version:' wp-content/themes/rizk-noor/style.css | awk '{print $2}' | tr -d '\r')
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME != style.css Version $V"; exit 1; }
+      - name: Build zip (root folder rizk-noor/)
+        run: |
+          cd wp-content/themes
+          zip -rq "$GITHUB_WORKSPACE/rizk-noor.zip" rizk-noor -x '*.DS_Store'
+      - name: Publish release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" rizk-noor.zip --title "Rizk Noor $GITHUB_REF_NAME" --generate-notes

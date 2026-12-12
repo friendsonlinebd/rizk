@@ -38,10 +38,11 @@ for (const p of patterns) {
   });
 }
 
-test('no sliders/carousels anywhere in the theme', () => {
+// The owner asked for one hero slider (v1.1.6, inc/hero-slider.php); third-party carousels stay banned.
+test('no third-party carousel libraries in the theme', () => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   for (const f of walk(THEME).filter((x) => /\.(html|php|css|js)$/.test(x))) {
-    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /slider|carousel|swiper/i, f);
+    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /swiper|slick-carousel|owl-carousel|splide|glide\.js/i, f);
   }
 });
 

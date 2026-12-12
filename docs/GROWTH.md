@@ -34,3 +34,13 @@ Security note: CF-Connecting-IP is trusted only when the direct peer is private/
 - Redis: `redis:7-alpine` service added to `~/workspace/rizq/compose.yml`; `Dockerfile` installs phpredis via install-php-extensions; `WP_REDIS_HOST=redis` in WORDPRESS_CONFIG_EXTRA. Redis Object Cache plugin active, status Connected. Backups: `compose.yml.bak-20261212`, `Dockerfile.bak-20261212`. /shop/ went from ~6.6s to ~1.4s.
 - WP-CLI lives in the container only (`/usr/local/bin/wp`); re-download after any rebuild.
 - STILL OPEN: Cloudflare Cache Rule (owner, dashboard) and Caddy Cloudflare-only restriction; plugin settings (need owner IDs/keys).
+
+## TODO — owner fills in later (left blank on purpose)
+Enter these yourself in wp-admin / wp-config / Cloudflare. Never in chat or git.
+- [ ] Meta Pixel ID + Conversions API token → PixelYourSite (then tick on-hold/processing/completed under Track Purchases; GA4/GTM OFF inside PYS)
+- [ ] GTM container ID → Settings > Google Tag Manager (GTM4WP); add GA4 + Google Ads tags inside GTM
+- [ ] UddoktaPay panel URL + API key → WooCommerce > Payments > UddoktaPay (sandbox first; downloadable status = Completed)
+- [ ] WhatsApp shop number → `add_filter( 'rizk_whatsapp_number', fn() => '8801XXXXXXXXX' );` in a site mu-plugin, or the Rizk Setup page
+- [ ] Cloudflare Cache Rule + WAF skip for UddoktaPay webhook (dashboard)
+- [ ] Caddy: accept only Cloudflare IPs (`/etc/caddy/sites/rizq.caddy`)
+- [ ] Email: FluentSMTP + Brevo API key; SPF/DKIM/DMARC records
