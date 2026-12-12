@@ -2,6 +2,9 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — Demo products script
+- `scripts/demo-products.php`: creates 3 simple ডেমো products and 1 variable (PDF / এডিটেবল) product. Idempotent, skips existing names. Run: `wp eval-file scripts/demo-products.php --allow-root` inside `rizq-web-1`. Ran on dev (IDs 98–101). Products have no files attached yet.
+
 ## 2026-12-12 — v1.3.0–1.3.2: three site variants + release pipeline
 - `inc/variants.php`: option `rizk_variant` (store / funnel / variable); Appearance > Rizk Setup page and `wp rizk setup --variant=… [--product=ID] [--demo]` (idempotent: pages, WooCommerce page IDs, BDT, guest checkout, download access after payment).
 - Funnel: `templates/front-page-funnel.html`, `parts/header-funnel.html` (used on every page in funnel mode), `rizk/funnel` landing block with Buy-now links, sticky mobile buy bar, cart page redirects to checkout.
