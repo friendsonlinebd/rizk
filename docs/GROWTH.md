@@ -8,7 +8,7 @@ Source: `reports/WooCommerce growth stack plan.md`. Decisions: keep the WooComme
 
 ## Server / plugin checklist (dev VPS, Docker project `~/workspace/rizq`)
 Phase 0 plumbing
-- [ ] Redis container + phpredis in `Dockerfile` + Redis Object Cache plugin.
+- [x] Redis container + phpredis in `Dockerfile` + Redis Object Cache plugin (done 2026-12-12).
 - [ ] Cloudflare Cache Rule (cache HTML; bypass cookies `wordpress_logged_in_`, `wp_woocommerce_session_`, `woocommerce_items_in_cart`; bypass paths `/cart`, `/checkout`, `/my-account`, `/order-status`, `/wp-json/`, `wc-ajax`, `wc-api`, `/wp-admin`). Owner does this in the Cloudflare dashboard.
 Phase 1 tracking (needs owner IDs: Meta Pixel ID + CAPI token, GTM container ID)
 - [ ] PixelYourSite Free: Meta Pixel + CAPI; Track Purchases on on-hold/processing/completed; GA4 and GTM OFF inside PYS.
@@ -44,3 +44,10 @@ Enter these yourself in wp-admin / wp-config / Cloudflare. Never in chat or git.
 - [ ] Cloudflare Cache Rule + WAF skip for UddoktaPay webhook (dashboard)
 - [ ] Caddy: accept only Cloudflare IPs (`/etc/caddy/sites/rizq.caddy`)
 - [ ] Email: FluentSMTP + Brevo API key; SPF/DKIM/DMARC records
+
+## Phase status (2026-12-12 end of day)
+- Phase 0: code, deploy, Redis DONE. Open: Cloudflare Cache Rule, Caddy Cloudflare-only (owner/dashboard).
+- Phase 1 tracking, 2 UddoktaPay, 3 email/invoices/R2, 4 cart recovery: plugins installed (except FluentSMTP and the R2/S3 extension), all unconfigured; blocked on owner credentials above.
+- Phase 5 funnel features: checkout-link CTA done via funnel variant; order bump plugin NOT chosen yet (research needed).
+- Phase 6 variants: DONE (v1.3.x, docs/VARIANTS.md). Playground blueprints untested.
+- Cleanup: rename category done; `wp rizk setup` does not rename Uncategorized.
