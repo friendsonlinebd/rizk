@@ -23,4 +23,6 @@ Live dev site: https://dev.iotbangladesh.com (local Laragon site is usually NOT 
 - Bangla strings: PHP `gettext` map and cart/checkout `render_block` map in `inc/orders.php`; React blocks (cart/checkout) are translated by the inline JS in `wp_footer` in the same file. Add new strings to the right map.
 - Templates in `templates/`, header/footer in `parts/`. There is no single-product template: WooCommerce's default renders `div.product` directly under `.wp-site-blocks`.
 - Tests: `npm test` (tokens, typography, structure, content) from the repo root.
-- Deploy: the theme must be uploaded to the dev server for changes to appear (see hostnin tools / git deploy); local edits alone do not change dev.iotbangladesh.com.
+- Deploy: dev.iotbangladesh.com runs on the Contabo VPS (`ssh contabo`, Docker project `~/workspace/rizq`, container `rizq-web-1`, Redis in `rizq-redis-1`). Commit, then `git archive HEAD wp-content/themes/rizk-noor | ssh contabo '...copy into ~/workspace/rizq/wordpress/wp-content/themes/rizk-noor, chown www-data'` (full command in CHANGELOG). WP-CLI: `docker exec rizq-web-1 wp --allow-root --path=/var/www/html`. Bump `Version:` in style.css on every CSS change (Cloudflare caches it).
+- Variants: one theme, `rizk_variant` = store | funnel | variable (`inc/variants.php`, `docs/VARIANTS.md`). Dev stays on `store`. Releases: tag `vX.Y.Z` = GitHub Actions ZIP; client sites update via `inc/updater.php`.
+- Growth plan + owner credential TODOs: `docs/GROWTH.md`, reports in `reports/`.

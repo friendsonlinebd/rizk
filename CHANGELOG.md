@@ -2,6 +2,16 @@
 
 Format: date — what changed — why — files. Keep updating after every change.
 
+## 2026-12-12 — v1.3.0–1.3.2: three site variants + release pipeline
+- `inc/variants.php`: option `rizk_variant` (store / funnel / variable); Appearance > Rizk Setup page and `wp rizk setup --variant=… [--product=ID] [--demo]` (idempotent: pages, WooCommerce page IDs, BDT, guest checkout, download access after payment).
+- Funnel: `templates/front-page-funnel.html`, `parts/header-funnel.html` (used on every page in funnel mode), `rizk/funnel` landing block with Buy-now links, sticky mobile buy bar, cart page redirects to checkout.
+- Variable: Bangla for variation strings (option select, clear, price range, breadcrumb Home). Buy now with a chosen variation tested on dev (199৳ variation reached checkout).
+- `inc/updater.php`: theme updates from GitHub Releases (`rizk-noor.zip`). `.github/workflows/release.yml` builds the ZIP on `vX.Y.Z` tags. `blueprints/*.json` Playground demos. `docs/VARIANTS.md` guide.
+- WhatsApp number for the thank-you button now set on the Rizk Setup page.
+- Test rule 'no sliders' relaxed to 'no third-party carousel libraries' (owner asked for the hero slider in v1.1.6).
+- Dev checks at 375px: funnel landing (padding, 52px CTA, slim header, no sideways scroll), funnel Buy now → checkout 399৳; dev restored to `store`, demo product trashed.
+- Credentials left blank on purpose: TODO list in `docs/GROWTH.md`.
+
 ## 2026-12-12 — Phase 0 server work (no theme change)
 - Deployed v1.2.0 to dev. Added Redis container + phpredis + Redis Object Cache plugin on the VPS (compose/Dockerfile backed up). Shop page load ~6.6s to ~1.4s. Details in `docs/GROWTH.md`.
 
